@@ -1,0 +1,511 @@
+{
+  "generated_at": "2026-06-03T18:35:17.743644+00:00",
+  "n_api_events": 102,
+  "n_rss_events": 6,
+  "stats_per_coin": [
+    {
+      "symbol": "BTC",
+      "n": 34,
+      "avg_usd": 65840.21,
+      "max_usd": 65974.0,
+      "min_usd": 65695.0,
+      "stddev_usd": 91.4903,
+      "avg_change_pct": -2.324
+    },
+    {
+      "symbol": "ETH",
+      "n": 34,
+      "avg_usd": 1824.91,
+      "max_usd": 1828.97,
+      "min_usd": 1820.89,
+      "stddev_usd": 2.937,
+      "avg_change_pct": -4.89
+    },
+    {
+      "symbol": "BNB",
+      "n": 34,
+      "avg_usd": 626.3,
+      "max_usd": 627.63,
+      "min_usd": 625.21,
+      "stddev_usd": 0.8222,
+      "avg_change_pct": -5.864
+    }
+  ],
+  "volatility_by_hour": [
+    {
+      "hour_utc": 1,
+      "avg_abs_change_pct": 4.3936,
+      "stddev_price_usd": 37338.5023,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 2,
+      "avg_abs_change_pct": 4.382,
+      "stddev_price_usd": 37337.8785,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 3,
+      "avg_abs_change_pct": 4.2651,
+      "stddev_price_usd": 37380.869,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 4,
+      "avg_abs_change_pct": 4.2651,
+      "stddev_price_usd": 37380.869,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 5,
+      "avg_abs_change_pct": 4.2426,
+      "stddev_price_usd": 37385.8842,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 6,
+      "avg_abs_change_pct": 4.3543,
+      "stddev_price_usd": 37368.6402,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 7,
+      "avg_abs_change_pct": 4.349,
+      "stddev_price_usd": 33423.9971,
+      "n_events": 6
+    },
+    {
+      "hour_utc": 8,
+      "avg_abs_change_pct": 4.3281,
+      "stddev_price_usd": 37373.6727,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 9,
+      "avg_abs_change_pct": 4.3281,
+      "stddev_price_usd": 37373.6727,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 10,
+      "avg_abs_change_pct": 4.3286,
+      "stddev_price_usd": 37377.1598,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 11,
+      "avg_abs_change_pct": 4.3744,
+      "stddev_price_usd": 37342.1142,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 12,
+      "avg_abs_change_pct": 4.3744,
+      "stddev_price_usd": 37342.1142,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 13,
+      "avg_abs_change_pct": 4.4582,
+      "stddev_price_usd": 37305.2072,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 14,
+      "avg_abs_change_pct": 4.446,
+      "stddev_price_usd": 37311.9955,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 15,
+      "avg_abs_change_pct": 4.446,
+      "stddev_price_usd": 37311.9955,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 16,
+      "avg_abs_change_pct": 4.3698,
+      "stddev_price_usd": 37321.0579,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 17,
+      "avg_abs_change_pct": 4.5411,
+      "stddev_price_usd": 37254.2356,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 18,
+      "avg_abs_change_pct": 4.5411,
+      "stddev_price_usd": 37254.2356,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 19,
+      "avg_abs_change_pct": 4.5646,
+      "stddev_price_usd": 37238.831,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 20,
+      "avg_abs_change_pct": 4.4433,
+      "stddev_price_usd": 37227.6954,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 21,
+      "avg_abs_change_pct": 4.4433,
+      "stddev_price_usd": 37227.6954,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 22,
+      "avg_abs_change_pct": 4.421,
+      "stddev_price_usd": 37242.5532,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 23,
+      "avg_abs_change_pct": 4.4161,
+      "stddev_price_usd": 37246.6178,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 24,
+      "avg_abs_change_pct": 4.4161,
+      "stddev_price_usd": 37246.6178,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 25,
+      "avg_abs_change_pct": 4.4147,
+      "stddev_price_usd": 37248.9001,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 26,
+      "avg_abs_change_pct": 4.3472,
+      "stddev_price_usd": 37272.9362,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 27,
+      "avg_abs_change_pct": 4.3472,
+      "stddev_price_usd": 37272.9362,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 28,
+      "avg_abs_change_pct": 4.3234,
+      "stddev_price_usd": 37285.4911,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 29,
+      "avg_abs_change_pct": 4.2946,
+      "stddev_price_usd": 37292.7182,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 30,
+      "avg_abs_change_pct": 4.2946,
+      "stddev_price_usd": 37292.7182,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 31,
+      "avg_abs_change_pct": 4.1712,
+      "stddev_price_usd": 37296.0785,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 32,
+      "avg_abs_change_pct": 4.0897,
+      "stddev_price_usd": 37326.1029,
+      "n_events": 3
+    },
+    {
+      "hour_utc": 33,
+      "avg_abs_change_pct": 4.0897,
+      "stddev_price_usd": 37326.1029,
+      "n_events": 3
+    }
+  ],
+  "news_by_hour": [
+    {
+      "hour_utc": 1,
+      "n_articles": 2,
+      "n_sources": 2
+    },
+    {
+      "hour_utc": 11,
+      "n_articles": 2,
+      "n_sources": 2
+    },
+    {
+      "hour_utc": 16,
+      "n_articles": 1,
+      "n_sources": 1
+    },
+    {
+      "hour_utc": 26,
+      "n_articles": 1,
+      "n_sources": 1
+    }
+  ],
+  "hour_regime_clusters": [
+    {
+      "hour_utc": 1,
+      "avg_abs_change_pct": 4.3936,
+      "n_articles": 2,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 2,
+      "avg_abs_change_pct": 4.382,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 3,
+      "avg_abs_change_pct": 4.2651,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 4,
+      "avg_abs_change_pct": 4.2651,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 5,
+      "avg_abs_change_pct": 4.2426,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 6,
+      "avg_abs_change_pct": 4.3543,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 7,
+      "avg_abs_change_pct": 4.349,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 8,
+      "avg_abs_change_pct": 4.3281,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 9,
+      "avg_abs_change_pct": 4.3281,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 10,
+      "avg_abs_change_pct": 4.3286,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 11,
+      "avg_abs_change_pct": 4.3744,
+      "n_articles": 2,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 12,
+      "avg_abs_change_pct": 4.3744,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 13,
+      "avg_abs_change_pct": 4.4582,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 14,
+      "avg_abs_change_pct": 4.446,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 15,
+      "avg_abs_change_pct": 4.446,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 16,
+      "avg_abs_change_pct": 4.3698,
+      "n_articles": 1,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 17,
+      "avg_abs_change_pct": 4.5411,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 18,
+      "avg_abs_change_pct": 4.5411,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 19,
+      "avg_abs_change_pct": 4.5646,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 20,
+      "avg_abs_change_pct": 4.4433,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 21,
+      "avg_abs_change_pct": 4.4433,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 22,
+      "avg_abs_change_pct": 4.421,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 23,
+      "avg_abs_change_pct": 4.4161,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 24,
+      "avg_abs_change_pct": 4.4161,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 25,
+      "avg_abs_change_pct": 4.4147,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 26,
+      "avg_abs_change_pct": 4.3472,
+      "n_articles": 1,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 27,
+      "avg_abs_change_pct": 4.3472,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 28,
+      "avg_abs_change_pct": 4.3234,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 29,
+      "avg_abs_change_pct": 4.2946,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 30,
+      "avg_abs_change_pct": 4.2946,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 31,
+      "avg_abs_change_pct": 4.1712,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 32,
+      "avg_abs_change_pct": 4.0897,
+      "n_articles": 0,
+      "hour_regime": null
+    },
+    {
+      "hour_utc": 33,
+      "avg_abs_change_pct": 4.0897,
+      "n_articles": 0,
+      "hour_regime": null
+    }
+  ],
+  "mllib": {
+    "kmeans": {
+      "k": 3,
+      "cluster_centers_scaled": [
+        [
+          1.4070804523314553,
+          -1.3513104350878393
+        ],
+        [
+          -0.7231164638094381,
+          0.9991211467578507
+        ],
+        [
+          -0.6839639885220173,
+          0.3521892883299881
+        ]
+      ],
+      "cluster_stats": [
+        {
+          "market_regime": 0,
+          "avg_price_usd": 65840.21,
+          "avg_abs_change_pct": 2.3245,
+          "n_events": 34
+        },
+        {
+          "market_regime": 2,
+          "avg_price_usd": 1824.91,
+          "avg_abs_change_pct": 4.8895,
+          "n_events": 34
+        },
+        {
+          "market_regime": 1,
+          "avg_price_usd": 626.3,
+          "avg_abs_change_pct": 5.8636,
+          "n_events": 34
+        }
+      ],
+      "feature_columns": [
+        "price_usd (StandardScaled)",
+        "abs_change_24h (StandardScaled)"
+      ],
+      "note": "Clustering 102 individual price events \u2014 lebih robust dari clustering per jam"
+    },
+    "linear_regression": {
+      "slope_n_articles": 0.010761224489796387,
+      "intercept": 4.35756462585034,
+      "r2": 0.002660049605219039,
+      "rmse": 0.10826751201494192,
+      "interpretation": "Slope positif = semakin banyak berita, semakin tinggi volatilitas. R\u00b2 mendekati 0 berarti korelasi lemah, mendekati 1 berarti kuat."
+    }
+  },
+  "interpretation": {
+    "q1_volatile_hours": "Lihat 3 jam teratas di `volatility_by_hour` (avg_abs_change_pct). Biasanya jam pembukaan bursa AS (UTC 13:00-14:00) menunjukkan lonjakan.",
+    "q2_news_vs_price": "Bandingkan slope Linear Regression (`mllib.linear_regression.slope_n_articles`) dan distribusi `hour_regime_clusters`. Slope positif + cluster 'bergejolak' beririsan dengan jam berita padat = berita searah dengan pergerakan harga."
+  }
+}
