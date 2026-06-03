@@ -2,438 +2,6 @@
   {
     "symbol": "ETH",
     "gecko_id": "ethereum",
-    "price_usd": 1820.89,
-    "price_idr": 32691382.0,
-    "change_24h": -4.943450253142589,
-    "last_updated_at": 1780510851,
-    "timestamp": "2026-06-03T18:20:52.153027+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 121,
-      "key": "ETH"
-    }
-  },
-  {
-    "symbol": "BNB",
-    "gecko_id": "binancecoin",
-    "price_usd": 625.22,
-    "price_idr": 11224806.0,
-    "change_24h": -5.950933556476494,
-    "last_updated_at": 1780510849,
-    "timestamp": "2026-06-03T18:20:52.153027+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 122,
-      "key": "BNB"
-    }
-  },
-  {
-    "symbol": "BTC",
-    "gecko_id": "bitcoin",
-    "price_usd": 65695.0,
-    "price_idr": 1179453746.0,
-    "change_24h": -2.435481005566706,
-    "last_updated_at": 1780510849,
-    "timestamp": "2026-06-03T18:21:51.481069+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 123,
-      "key": "BTC"
-    }
-  },
-  {
-    "symbol": "ETH",
-    "gecko_id": "ethereum",
-    "price_usd": 1820.89,
-    "price_idr": 32691382.0,
-    "change_24h": -4.943450253142589,
-    "last_updated_at": 1780510851,
-    "timestamp": "2026-06-03T18:21:51.481069+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 124,
-      "key": "ETH"
-    }
-  },
-  {
-    "symbol": "BNB",
-    "gecko_id": "binancecoin",
-    "price_usd": 625.22,
-    "price_idr": 11224806.0,
-    "change_24h": -5.950933556476494,
-    "last_updated_at": 1780510849,
-    "timestamp": "2026-06-03T18:21:51.481069+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 125,
-      "key": "BNB"
-    }
-  },
-  {
-    "symbol": "BTC",
-    "gecko_id": "bitcoin",
-    "price_usd": 65721.0,
-    "price_idr": 1179916345.0,
-    "change_24h": -2.397214759536036,
-    "last_updated_at": 1780510913,
-    "timestamp": "2026-06-03T18:22:50.816392+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 126,
-      "key": "BTC"
-    }
-  },
-  {
-    "symbol": "ETH",
-    "gecko_id": "ethereum",
-    "price_usd": 1821.44,
-    "price_idr": 32701282.0,
-    "change_24h": -4.914661995927343,
-    "last_updated_at": 1780510913,
-    "timestamp": "2026-06-03T18:22:50.816392+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 127,
-      "key": "ETH"
-    }
-  },
-  {
-    "symbol": "BNB",
-    "gecko_id": "binancecoin",
-    "price_usd": 625.21,
-    "price_idr": 11224767.0,
-    "change_24h": -5.951257413148958,
-    "last_updated_at": 1780510913,
-    "timestamp": "2026-06-03T18:22:50.816392+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 128,
-      "key": "BNB"
-    }
-  },
-  {
-    "symbol": "BTC",
-    "gecko_id": "bitcoin",
-    "price_usd": 65728.0,
-    "price_idr": 1180042274.0,
-    "change_24h": -2.3867978698233507,
-    "last_updated_at": 1780511026,
-    "timestamp": "2026-06-03T18:23:50.383934+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 129,
-      "key": "BTC"
-    }
-  },
-  {
-    "symbol": "ETH",
-    "gecko_id": "ethereum",
-    "price_usd": 1821.25,
-    "price_idr": 32697700.0,
-    "change_24h": -4.9250785282791325,
-    "last_updated_at": 1780511026,
-    "timestamp": "2026-06-03T18:23:50.383934+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 130,
-      "key": "ETH"
-    }
-  },
-  {
-    "symbol": "BNB",
-    "gecko_id": "binancecoin",
-    "price_usd": 625.31,
-    "price_idr": 11226553.0,
-    "change_24h": -5.936293908675331,
-    "last_updated_at": 1780511026,
-    "timestamp": "2026-06-03T18:23:50.383934+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 131,
-      "key": "BNB"
-    }
-  },
-  {
-    "symbol": "BTC",
-    "gecko_id": "bitcoin",
-    "price_usd": 65728.0,
-    "price_idr": 1180042274.0,
-    "change_24h": -2.3867978698233507,
-    "last_updated_at": 1780511026,
-    "timestamp": "2026-06-03T18:24:49.748293+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 132,
-      "key": "BTC"
-    }
-  },
-  {
-    "symbol": "ETH",
-    "gecko_id": "ethereum",
-    "price_usd": 1821.25,
-    "price_idr": 32697700.0,
-    "change_24h": -4.9250785282791325,
-    "last_updated_at": 1780511026,
-    "timestamp": "2026-06-03T18:24:49.748293+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 133,
-      "key": "ETH"
-    }
-  },
-  {
-    "symbol": "BNB",
-    "gecko_id": "binancecoin",
-    "price_usd": 625.31,
-    "price_idr": 11226553.0,
-    "change_24h": -5.936293908675331,
-    "last_updated_at": 1780511026,
-    "timestamp": "2026-06-03T18:24:49.748293+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 134,
-      "key": "BNB"
-    }
-  },
-  {
-    "symbol": "BTC",
-    "gecko_id": "bitcoin",
-    "price_usd": 65732.0,
-    "price_idr": 1180122490.0,
-    "change_24h": -2.3801624104431784,
-    "last_updated_at": 1780511090,
-    "timestamp": "2026-06-03T18:25:49.086907+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 135,
-      "key": "BTC"
-    }
-  },
-  {
-    "symbol": "ETH",
-    "gecko_id": "ethereum",
-    "price_usd": 1821.43,
-    "price_idr": 32700939.0,
-    "change_24h": -4.915661067874388,
-    "last_updated_at": 1780511090,
-    "timestamp": "2026-06-03T18:25:49.086907+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 136,
-      "key": "ETH"
-    }
-  },
-  {
-    "symbol": "BNB",
-    "gecko_id": "binancecoin",
-    "price_usd": 625.23,
-    "price_idr": 11225135.0,
-    "change_24h": -5.948175113345694,
-    "last_updated_at": 1780511091,
-    "timestamp": "2026-06-03T18:25:49.086907+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 137,
-      "key": "BNB"
-    }
-  },
-  {
-    "symbol": "BTC",
-    "gecko_id": "bitcoin",
-    "price_usd": 65774.0,
-    "price_idr": 1180767131.0,
-    "change_24h": -2.2837610485418045,
-    "last_updated_at": 1780511207,
-    "timestamp": "2026-06-03T18:26:48.658215+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 138,
-      "key": "BTC"
-    }
-  },
-  {
-    "symbol": "ETH",
-    "gecko_id": "ethereum",
-    "price_usd": 1821.87,
-    "price_idr": 32705988.0,
-    "change_24h": -4.775538710736256,
-    "last_updated_at": 1780511207,
-    "timestamp": "2026-06-03T18:26:48.658215+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 139,
-      "key": "ETH"
-    }
-  },
-  {
-    "symbol": "BNB",
-    "gecko_id": "binancecoin",
-    "price_usd": 625.52,
-    "price_idr": 11229198.0,
-    "change_24h": -5.9824357415565,
-    "last_updated_at": 1780511207,
-    "timestamp": "2026-06-03T18:26:48.658215+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 140,
-      "key": "BNB"
-    }
-  },
-  {
-    "symbol": "BTC",
-    "gecko_id": "bitcoin",
-    "price_usd": 65774.0,
-    "price_idr": 1180767131.0,
-    "change_24h": -2.2837610485418045,
-    "last_updated_at": 1780511207,
-    "timestamp": "2026-06-03T18:27:48.002361+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 141,
-      "key": "BTC"
-    }
-  },
-  {
-    "symbol": "ETH",
-    "gecko_id": "ethereum",
-    "price_usd": 1821.87,
-    "price_idr": 32705988.0,
-    "change_24h": -4.775538710736256,
-    "last_updated_at": 1780511207,
-    "timestamp": "2026-06-03T18:27:48.002361+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 142,
-      "key": "ETH"
-    }
-  },
-  {
-    "symbol": "BNB",
-    "gecko_id": "binancecoin",
-    "price_usd": 625.52,
-    "price_idr": 11229198.0,
-    "change_24h": -5.9824357415565,
-    "last_updated_at": 1780511207,
-    "timestamp": "2026-06-03T18:27:48.002361+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 143,
-      "key": "BNB"
-    }
-  },
-  {
-    "symbol": "BTC",
-    "gecko_id": "bitcoin",
-    "price_usd": 65796.0,
-    "price_idr": 1181161228.0,
-    "change_24h": -2.2511469919106757,
-    "last_updated_at": 1780511271,
-    "timestamp": "2026-06-03T18:28:47.332346+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 144,
-      "key": "BTC"
-    }
-  },
-  {
-    "symbol": "ETH",
-    "gecko_id": "ethereum",
-    "price_usd": 1822.25,
-    "price_idr": 32712692.0,
-    "change_24h": -4.756019727316127,
-    "last_updated_at": 1780511271,
-    "timestamp": "2026-06-03T18:28:47.332346+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 145,
-      "key": "ETH"
-    }
-  },
-  {
-    "symbol": "BNB",
-    "gecko_id": "binancecoin",
-    "price_usd": 625.65,
-    "price_idr": 11231531.0,
-    "change_24h": -5.962903992089932,
-    "last_updated_at": 1780511272,
-    "timestamp": "2026-06-03T18:28:47.332346+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 146,
-      "key": "BNB"
-    }
-  },
-  {
-    "symbol": "BTC",
-    "gecko_id": "bitcoin",
-    "price_usd": 65809.0,
-    "price_idr": 1181387899.0,
-    "change_24h": -2.2323884295388354,
-    "last_updated_at": 1780511385,
-    "timestamp": "2026-06-03T18:29:46.902611+00:00",
-    "source": "coingecko",
-    "_kafka": {
-      "topic": "crypto-api",
-      "partition": 0,
-      "offset": 147,
-      "key": "BTC"
-    }
-  },
-  {
-    "symbol": "ETH",
-    "gecko_id": "ethereum",
     "price_usd": 1823.08,
     "price_idr": 32727719.0,
     "change_24h": -4.712267092709856,
@@ -796,6 +364,438 @@
       "topic": "crypto-api",
       "partition": 0,
       "offset": 170,
+      "key": "BNB"
+    }
+  },
+  {
+    "symbol": "BTC",
+    "gecko_id": "bitcoin",
+    "price_usd": 65763.0,
+    "price_idr": 1180185849.0,
+    "change_24h": -2.062970751631001,
+    "last_updated_at": 1780511807,
+    "timestamp": "2026-06-03T18:37:42.162833+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 171,
+      "key": "BTC"
+    }
+  },
+  {
+    "symbol": "ETH",
+    "gecko_id": "ethereum",
+    "price_usd": 1821.9,
+    "price_idr": 32695832.0,
+    "change_24h": -4.567764732071018,
+    "last_updated_at": 1780511806,
+    "timestamp": "2026-06-03T18:37:42.162833+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 172,
+      "key": "ETH"
+    }
+  },
+  {
+    "symbol": "BNB",
+    "gecko_id": "binancecoin",
+    "price_usd": 625.52,
+    "price_idr": 11225587.0,
+    "change_24h": -5.8119588388451335,
+    "last_updated_at": 1780511807,
+    "timestamp": "2026-06-03T18:37:42.162833+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 173,
+      "key": "BNB"
+    }
+  },
+  {
+    "symbol": "BTC",
+    "gecko_id": "bitcoin",
+    "price_usd": 65825.0,
+    "price_idr": 1181292418.0,
+    "change_24h": -1.971142765663808,
+    "last_updated_at": 1780511917,
+    "timestamp": "2026-06-03T18:38:41.734336+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 174,
+      "key": "BTC"
+    }
+  },
+  {
+    "symbol": "ETH",
+    "gecko_id": "ethereum",
+    "price_usd": 1823.89,
+    "price_idr": 32731465.0,
+    "change_24h": -4.463761460865519,
+    "last_updated_at": 1780511918,
+    "timestamp": "2026-06-03T18:38:41.734336+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 175,
+      "key": "ETH"
+    }
+  },
+  {
+    "symbol": "BNB",
+    "gecko_id": "binancecoin",
+    "price_usd": 626.2,
+    "price_idr": 11237852.0,
+    "change_24h": -5.709043139413785,
+    "last_updated_at": 1780511917,
+    "timestamp": "2026-06-03T18:38:41.734336+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 176,
+      "key": "BNB"
+    }
+  },
+  {
+    "symbol": "BTC",
+    "gecko_id": "bitcoin",
+    "price_usd": 65825.0,
+    "price_idr": 1181292418.0,
+    "change_24h": -1.971142765663808,
+    "last_updated_at": 1780511917,
+    "timestamp": "2026-06-03T18:39:41.077883+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 177,
+      "key": "BTC"
+    }
+  },
+  {
+    "symbol": "ETH",
+    "gecko_id": "ethereum",
+    "price_usd": 1823.89,
+    "price_idr": 32731465.0,
+    "change_24h": -4.463761460865519,
+    "last_updated_at": 1780511918,
+    "timestamp": "2026-06-03T18:39:41.077883+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 178,
+      "key": "ETH"
+    }
+  },
+  {
+    "symbol": "BNB",
+    "gecko_id": "binancecoin",
+    "price_usd": 626.2,
+    "price_idr": 11237852.0,
+    "change_24h": -5.709043139413785,
+    "last_updated_at": 1780511917,
+    "timestamp": "2026-06-03T18:39:41.077883+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 179,
+      "key": "BNB"
+    }
+  },
+  {
+    "symbol": "BTC",
+    "gecko_id": "bitcoin",
+    "price_usd": 65856.0,
+    "price_idr": 1181850610.0,
+    "change_24h": -1.924821537403877,
+    "last_updated_at": 1780511987,
+    "timestamp": "2026-06-03T18:40:40.405465+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 180,
+      "key": "BTC"
+    }
+  },
+  {
+    "symbol": "ETH",
+    "gecko_id": "ethereum",
+    "price_usd": 1825.04,
+    "price_idr": 32752235.0,
+    "change_24h": -4.403138818079133,
+    "last_updated_at": 1780511987,
+    "timestamp": "2026-06-03T18:40:40.405465+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 181,
+      "key": "ETH"
+    }
+  },
+  {
+    "symbol": "BNB",
+    "gecko_id": "binancecoin",
+    "price_usd": 626.58,
+    "price_idr": 11244606.0,
+    "change_24h": -5.652377032609781,
+    "last_updated_at": 1780511987,
+    "timestamp": "2026-06-03T18:40:40.405465+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 182,
+      "key": "BNB"
+    }
+  },
+  {
+    "symbol": "BTC",
+    "gecko_id": "bitcoin",
+    "price_usd": 65917.0,
+    "price_idr": 1182907187.0,
+    "change_24h": -1.82156601330449,
+    "last_updated_at": 1780512096,
+    "timestamp": "2026-06-03T18:41:40.011724+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 183,
+      "key": "BTC"
+    }
+  },
+  {
+    "symbol": "ETH",
+    "gecko_id": "ethereum",
+    "price_usd": 1826.61,
+    "price_idr": 32779267.0,
+    "change_24h": -4.270377515477777,
+    "last_updated_at": 1780512096,
+    "timestamp": "2026-06-03T18:41:40.011724+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 184,
+      "key": "ETH"
+    }
+  },
+  {
+    "symbol": "BNB",
+    "gecko_id": "binancecoin",
+    "price_usd": 626.93,
+    "price_idr": 11250456.0,
+    "change_24h": -5.442905759299389,
+    "last_updated_at": 1780512096,
+    "timestamp": "2026-06-03T18:41:40.011724+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 185,
+      "key": "BNB"
+    }
+  },
+  {
+    "symbol": "BTC",
+    "gecko_id": "bitcoin",
+    "price_usd": 65917.0,
+    "price_idr": 1182907187.0,
+    "change_24h": -1.82156601330449,
+    "last_updated_at": 1780512096,
+    "timestamp": "2026-06-03T18:42:39.369496+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 186,
+      "key": "BTC"
+    }
+  },
+  {
+    "symbol": "ETH",
+    "gecko_id": "ethereum",
+    "price_usd": 1826.61,
+    "price_idr": 32779267.0,
+    "change_24h": -4.270377515477777,
+    "last_updated_at": 1780512096,
+    "timestamp": "2026-06-03T18:42:39.369496+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 187,
+      "key": "ETH"
+    }
+  },
+  {
+    "symbol": "BNB",
+    "gecko_id": "binancecoin",
+    "price_usd": 626.93,
+    "price_idr": 11250456.0,
+    "change_24h": -5.442905759299389,
+    "last_updated_at": 1780512096,
+    "timestamp": "2026-06-03T18:42:39.369496+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 188,
+      "key": "BNB"
+    }
+  },
+  {
+    "symbol": "BTC",
+    "gecko_id": "bitcoin",
+    "price_usd": 65971.0,
+    "price_idr": 1183881867.0,
+    "change_24h": -1.7406699240890895,
+    "last_updated_at": 1780512163,
+    "timestamp": "2026-06-03T18:43:38.736815+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 189,
+      "key": "BTC"
+    }
+  },
+  {
+    "symbol": "ETH",
+    "gecko_id": "ethereum",
+    "price_usd": 1828.47,
+    "price_idr": 32812680.0,
+    "change_24h": -4.172798199300105,
+    "last_updated_at": 1780512164,
+    "timestamp": "2026-06-03T18:43:38.736815+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 190,
+      "key": "ETH"
+    }
+  },
+  {
+    "symbol": "BNB",
+    "gecko_id": "binancecoin",
+    "price_usd": 627.27,
+    "price_idr": 11256561.0,
+    "change_24h": -5.391589034017823,
+    "last_updated_at": 1780512165,
+    "timestamp": "2026-06-03T18:43:38.736815+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 191,
+      "key": "BNB"
+    }
+  },
+  {
+    "symbol": "BTC",
+    "gecko_id": "bitcoin",
+    "price_usd": 65984.0,
+    "price_idr": 1184109677.0,
+    "change_24h": -1.7217622724021553,
+    "last_updated_at": 1780512275,
+    "timestamp": "2026-06-03T18:44:38.307436+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 192,
+      "key": "BTC"
+    }
+  },
+  {
+    "symbol": "ETH",
+    "gecko_id": "ethereum",
+    "price_usd": 1828.75,
+    "price_idr": 32817700.0,
+    "change_24h": -4.158136709391694,
+    "last_updated_at": 1780512275,
+    "timestamp": "2026-06-03T18:44:38.307436+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 193,
+      "key": "ETH"
+    }
+  },
+  {
+    "symbol": "BNB",
+    "gecko_id": "binancecoin",
+    "price_usd": 627.41,
+    "price_idr": 11259203.0,
+    "change_24h": -5.369388635465596,
+    "last_updated_at": 1780512275,
+    "timestamp": "2026-06-03T18:44:38.307436+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 194,
+      "key": "BNB"
+    }
+  },
+  {
+    "symbol": "BTC",
+    "gecko_id": "bitcoin",
+    "price_usd": 65984.0,
+    "price_idr": 1184109677.0,
+    "change_24h": -1.7217622724021553,
+    "last_updated_at": 1780512275,
+    "timestamp": "2026-06-03T18:45:37.631150+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 195,
+      "key": "BTC"
+    }
+  },
+  {
+    "symbol": "ETH",
+    "gecko_id": "ethereum",
+    "price_usd": 1828.75,
+    "price_idr": 32817700.0,
+    "change_24h": -4.158136709391694,
+    "last_updated_at": 1780512275,
+    "timestamp": "2026-06-03T18:45:37.631150+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 196,
+      "key": "ETH"
+    }
+  },
+  {
+    "symbol": "BNB",
+    "gecko_id": "binancecoin",
+    "price_usd": 627.41,
+    "price_idr": 11259203.0,
+    "change_24h": -5.369388635465596,
+    "last_updated_at": 1780512275,
+    "timestamp": "2026-06-03T18:45:37.631150+00:00",
+    "source": "coingecko",
+    "_kafka": {
+      "topic": "crypto-api",
+      "partition": 0,
+      "offset": 197,
       "key": "BNB"
     }
   }
