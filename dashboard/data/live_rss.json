@@ -1,22 +1,6 @@
 [
   {
     "source": "decrypt",
-    "title": "Bitcoin Traders Flip Bearish as BTC Falls to Lowest Price in Months",
-    "link": "https://decrypt.co/369728/bitcoin-traders-flip-bearish-btc-lowest-price-months",
-    "summary": "Myriad predictors think it's increasingly likely that Bitcoin's next stop is $55,000 rather than $84,000 as BTC continues its slide.",
-    "published": "Tue, 02 Jun 2026 15:35:54 +0000",
-    "author": "Logan Hitchcock",
-    "timestamp": "2026-06-03T17:23:12.310232+00:00",
-    "url_hash": "eb850b5b",
-    "_kafka": {
-      "topic": "crypto-rss",
-      "partition": 0,
-      "offset": 52,
-      "key": "eb850b5b"
-    }
-  },
-  {
-    "source": "decrypt",
     "title": "Anthropic Expands Access to Claude Mythos After AI Giant Files for IPO",
     "link": "https://decrypt.co/369725/anthropic-expands-access-claude-mythos-ai-giant-files-ipo",
     "summary": "Just a day after the nearly $1 trillion AI giant revealed IPO plans, Anthropic is letting more firms access its powerful Claude Mythos model.",
@@ -797,6 +781,22 @@
       "partition": 0,
       "offset": 101,
       "key": "939b6e6d"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Why Ethereum Could Tank Another 25% Before Finding a Bottom: Analysis",
+    "link": "https://decrypt.co/369926/ethereum-eth-price-25-percent-bottom-technical-analysis",
+    "summary": "ETH just crashed below $2,000 and is now trading near $1,841. Prediction markets place a 71% chance on a drop to $1,500—and the charts aren't pushing back.",
+    "published": "Wed, 03 Jun 2026 18:31:54 +0000",
+    "author": "Jose Antonio Lanz",
+    "timestamp": "2026-06-03T18:36:15.675042+00:00",
+    "url_hash": "b5430f04",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 102,
+      "key": "b5430f04"
     }
   }
 ]
