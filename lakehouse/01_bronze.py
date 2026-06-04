@@ -36,6 +36,7 @@ import tempfile
 from pathlib import Path
 from datetime import datetime, timezone
 
+from hdfs import InsecureClient
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import current_timestamp, lit
 from delta import configure_spark_with_delta_pip
@@ -64,11 +65,73 @@ _bootstrap_windows_env()
 
 
 # ---------------------------------------------------------------------------
+# Helper: upload folder Delta Lake ke HDFS via WebHDFS
+# ---------------------------------------------------------------------------
+def upload_delta_to_hdfs(local_path: str, hdfs_path: str, label: str) -> bool:
+    """
+    Upload seluruh isi folder Delta Lake (Parquet + _delta_log) ke HDFS
+    menggunakan WebHDFS (port 9870). Folder di HDFS di-overwrite.
+
+    Struktur yang diupload:
+        local_path/
+        ├── part-*.snappy.parquet
+        └── _delta_log/
+            ├── 000...json
+            └── ...
+
+    Returns True jika berhasil, False jika gagal (error tidak menghentikan program).
+    """
+    local = Path(local_path)
+    if not local.exists():
+        print(f"[HDFS] {label}: folder lokal tidak ditemukan — skip upload.")
+        return False
+
+    try:
+        client = InsecureClient(HDFS_WEBUI, user=HDFS_USER)
+
+        # Hapus folder lama di HDFS lalu buat ulang
+        try:
+            client.delete(hdfs_path, recursive=True)
+        except Exception:
+            pass
+        client.makedirs(hdfs_path)
+
+        # Upload rekursif semua file (termasuk _delta_log/)
+        n_files = 0
+        for file in local.rglob("*"):
+            if not file.is_file():
+                continue
+            rel = file.relative_to(local)
+            hdfs_file = f"{hdfs_path}/{rel.as_posix()}"
+            # Buat parent dir di HDFS jika perlu
+            hdfs_dir = "/".join(hdfs_file.split("/")[:-1])
+            try:
+                client.makedirs(hdfs_dir)
+            except Exception:
+                pass
+            with open(file, "rb") as f:
+                client.write(hdfs_file, data=f.read(), overwrite=True)
+            n_files += 1
+
+        print(f"[HDFS] ✓ {label} → {hdfs_path} ({n_files} file diupload)")
+        return True
+
+    except Exception as e:
+        print(f"[HDFS] Gagal upload {label} ke HDFS: {e}")
+        return False
+
+
+# ---------------------------------------------------------------------------
 # Konfigurasi path
 # ---------------------------------------------------------------------------
 HDFS_NAMENODE   = "hdfs://namenode:8020"
 HDFS_API_PATH   = f"{HDFS_NAMENODE}/data/crypto/api/"
 HDFS_RSS_PATH   = f"{HDFS_NAMENODE}/data/crypto/rss/"
+
+HDFS_WEBUI      = "http://localhost:9870"
+HDFS_USER       = "root"
+HDFS_BRONZE_API = "/data/crypto/bronze/crypto_api"
+HDFS_BRONZE_RSS = "/data/crypto/bronze/crypto_rss"
 
 BRONZE_API_PATH = "./lakehouse_data/bronze/crypto_api"
 BRONZE_RSS_PATH = "./lakehouse_data/bronze/crypto_rss"
@@ -296,9 +359,14 @@ def main():
             api_src = _prepare_local_source("api", args.api_path, tmpdir)
             rss_src = _prepare_local_source("rss", args.rss_path, tmpdir)
 
-        # ── Ingest ke Bronze ─────────────────────────────────────────────
+        # ── Ingest ke Bronze (lokal) ─────────────────────────────────────
         n_api = ingest_to_bronze(spark, api_src, BRONZE_API_PATH, "api")
         n_rss = ingest_to_bronze(spark, rss_src, BRONZE_RSS_PATH, "rss")
+
+        # ── Upload Bronze ke HDFS ────────────────────────────────────────
+        print("\n[Bronze] Mengupload Delta Lake ke HDFS...")
+        upload_delta_to_hdfs(BRONZE_API_PATH, HDFS_BRONZE_API, "Bronze API")
+        upload_delta_to_hdfs(BRONZE_RSS_PATH, HDFS_BRONZE_RSS, "Bronze RSS")
 
         # ── Summary ──────────────────────────────────────────────────────
         print("\n" + "=" * 60)
@@ -307,8 +375,10 @@ def main():
         print(f"  API  (crypto_api) : {n_api:>6} baris")
         print(f"  RSS  (crypto_rss) : {n_rss:>6} baris")
         print(f"  Total             : {n_api + n_rss:>6} baris")
-        print(f"\n  Output: {BRONZE_API_PATH}")
-        print(f"          {BRONZE_RSS_PATH}")
+        print(f"\n  Output Lokal : {BRONZE_API_PATH}")
+        print(f"               : {BRONZE_RSS_PATH}")
+        print(f"  Output HDFS  : {HDFS_BRONZE_API}")
+        print(f"               : {HDFS_BRONZE_RSS}")
         print()
 
         # Preview schema Bronze API

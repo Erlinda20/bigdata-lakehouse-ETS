@@ -41,6 +41,7 @@ from datetime import datetime, timezone
 from pyspark.sql import SparkSession, DataFrame
 from pyspark.sql import functions as F
 from pyspark.sql.types import StringType
+from hdfs import InsecureClient
 from delta import configure_spark_with_delta_pip
 from delta.tables import DeltaTable
 
@@ -64,15 +65,57 @@ _bootstrap_windows_env()
 
 
 # ---------------------------------------------------------------------------
+# Helper: upload folder Delta Lake ke HDFS via WebHDFS
+# ---------------------------------------------------------------------------
+def upload_delta_to_hdfs(local_path: str, hdfs_path: str, label: str) -> bool:
+    from pathlib import Path as _Path
+    local = _Path(local_path)
+    if not local.exists():
+        print(f"[HDFS] {label}: folder lokal tidak ditemukan — skip upload.")
+        return False
+    try:
+        client = InsecureClient(HDFS_WEBUI, user=HDFS_USER)
+        try:
+            client.delete(hdfs_path, recursive=True)
+        except Exception:
+            pass
+        client.makedirs(hdfs_path)
+        n_files = 0
+        for file in local.rglob("*"):
+            if not file.is_file():
+                continue
+            rel = file.relative_to(local)
+            hdfs_file = f"{hdfs_path}/{rel.as_posix()}"
+            hdfs_dir = "/".join(hdfs_file.split("/")[:-1])
+            try:
+                client.makedirs(hdfs_dir)
+            except Exception:
+                pass
+            with open(file, "rb") as f:
+                client.write(hdfs_file, data=f.read(), overwrite=True)
+            n_files += 1
+        print(f"[HDFS] ✓ {label} → {hdfs_path} ({n_files} file diupload)")
+        return True
+    except Exception as e:
+        print(f"[HDFS] Gagal upload {label} ke HDFS: {e}")
+        return False
+
+
+# ---------------------------------------------------------------------------
 # Konfigurasi path
 # ---------------------------------------------------------------------------
 HDFS_NAMENODE   = "hdfs://namenode:8020"
+HDFS_WEBUI      = "http://localhost:9870"
+HDFS_USER       = "root"
 
 BRONZE_API_PATH = "./lakehouse_data/bronze/crypto_api"
 BRONZE_RSS_PATH = "./lakehouse_data/bronze/crypto_rss"
 
 SILVER_API_PATH = "./lakehouse_data/silver/crypto_api"
 SILVER_RSS_PATH = "./lakehouse_data/silver/crypto_rss"
+
+HDFS_SILVER_API = "/data/crypto/silver/crypto_api"
+HDFS_SILVER_RSS = "/data/crypto/silver/crypto_rss"
 
 
 # ---------------------------------------------------------------------------
@@ -467,6 +510,11 @@ def main():
             print(f"  Silver RSS : {n_rss} baris di {SILVER_RSS_PATH}")
             print("\n[Silver] Preview Silver RSS:")
             spark.read.format("delta").load(SILVER_RSS_PATH).show(5, truncate=True)
+
+        # ── Upload Silver ke HDFS ─────────────────────────────────────────
+        print("\n[Silver] Mengupload Delta Lake ke HDFS...")
+        upload_delta_to_hdfs(SILVER_API_PATH, HDFS_SILVER_API, "Silver API")
+        upload_delta_to_hdfs(SILVER_RSS_PATH, HDFS_SILVER_RSS, "Silver RSS")
 
         # ── Time Travel Demo ──────────────────────────────────────────────
         if os.path.exists(SILVER_API_PATH):
