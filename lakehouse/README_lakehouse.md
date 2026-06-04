@@ -57,6 +57,21 @@ membersihkan: wortel dikupas, tomat yang busuk dibuang, semua dipotong ukuran se
 Hasilnya adalah bahan yang **bersih dan siap dimasak** — belum jadi hidangan,
 tapi sudah tidak ada yang kotor atau rusak.
 
+**Fungsi Silver:** Membaca data dari Bronze, lalu **membersihkan dan merapikan** agar
+data yang masuk ke analisis valid, tidak ganda, dan formatnya benar.
+
+**Perubahan yang terjadi di Silver:**
+
+```
+Bronze (kotor/mentah)           Silver (bersih/rapi)
+─────────────────────────  →    ──────────────────────────────────────
+timestamp: "2024-05-29..."      timestamp: 2024-05-29 10:00:00   ← tipe waktu beneran
+price_usd: NULL                 (baris ini DIBUANG)              ← data rusak dibuang
+symbol: "BTC"  (muncul 2x)     symbol: "BTC"  (hanya 1)         ← duplikat dibuang
+change_24h: NULL                change_24h: 0.0                  ← null diisi 0
+(tidak ada kolom jam)           hour_utc: 10                     ← kolom jam ditambah
+```
+
 **Dalam sistem kita, ada 5 pembersihan:**
 
 | # | Yang Dibersihkan | Kenapa? |
