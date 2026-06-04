@@ -8,6 +8,162 @@
 
 ---
 
+## 0. Penjelasan Sederhana (Untuk Presentasi)
+
+### 🏗️ Gambaran Besar: Dari ETS ke Lakehouse
+
+Di ETS, kita sudah punya pipeline yang berjalan:
+data harga kripto dan berita masuk lewat Kafka, disimpan di HDFS sebagai file JSON,
+lalu dianalisis Spark, dan ditampilkan di dashboard.
+
+**Masalahnya:** data di HDFS itu seperti tumpukan kertas — tidak terorganisir,
+tidak bisa diedit dengan aman, dan kalau ada yang salah tidak bisa dikembalikan.
+
+Di tugas ini, kita **upgrade** pipeline tersebut dengan menambahkan tiga lapisan
+penyimpanan yang lebih rapi menggunakan **Delta Lake**. Konsepnya seperti dapur restoran:
+
+```
+Bahan baku masuk  →  Gudang bahan baku  →  Dapur persiapan  →  Piring siap saji
+(Data dari Kafka)     (BRONZE)              (SILVER)            (GOLD)
+```
+
+---
+
+### 🟫 Bronze Layer — "Gudang Bahan Baku"
+
+**Analogi:** Bayangkan kamu baru belanja bahan makanan dari pasar dan langsung
+menaruhnya di gudang. Kamu tidak mengubah apapun — wortel tetap wortel dengan
+tanah-tanahnya, tomat tetap tomat. Yang kamu tambahkan hanya **label di rak**:
+"masuk jam berapa" dan "datang dari mana".
+
+**Dalam sistem kita:**
+- Data harga BTC/ETH/BNB dari CoinGecko **masuk apa adanya** — tidak diubah
+- Data berita kripto dari RSS feed **masuk apa adanya** — tidak diubah
+- Yang ditambahkan hanya dua kolom:
+  - `_ingested_at` → dicatat **jam berapa data masuk** ke sistem
+  - `_source` → dicatat **dari mana asalnya** (`"api"` atau `"rss"`)
+- Disimpan dalam format **Delta Lake** (bukan file JSON biasa)
+
+**Kenapa penting?**
+Kalau nanti ada masalah, kita bisa lihat kapan data masuk dan dari mana.
+Ini yang disebut **data lineage** — jejak asal-usul data.
+
+---
+
+### 🥈 Silver Layer — "Dapur Persiapan"
+
+**Analogi:** Sekarang bahan baku dari gudang dibawa ke dapur. Di sini chef mulai
+membersihkan: wortel dikupas, tomat yang busuk dibuang, semua dipotong ukuran seragam.
+Hasilnya adalah bahan yang **bersih dan siap dimasak** — belum jadi hidangan,
+tapi sudah tidak ada yang kotor atau rusak.
+
+**Dalam sistem kita, ada 5 pembersihan:**
+
+| # | Yang Dibersihkan | Kenapa? |
+|---|---|---|
+| 1 | **Hapus data duplikat** | Kafka kadang kirim data yang sama dua kali saat sistem restart. Kalau tidak dihapus, rata-rata harga jadi salah karena dihitung dua kali. |
+| 2 | **Buang harga yang tidak masuk akal** | Kalau harga BTC tiba-tiba NULL atau 0, itu bukan harga nyata — itu error. Data seperti ini dibuang agar tidak merusak analisis. |
+| 3 | **Perbaiki format waktu** | Waktu yang tersimpan awalnya berupa teks biasa seperti `"2024-05-29T10:00:00"`. Diubah ke format waktu yang bisa dihitung, sehingga bisa tanya "berapa harga jam 10 pagi?" |
+| 4 | **Tambah kolom jam** | Kolom baru berisi angka jam (0–23) supaya analisis per jam lebih mudah. |
+| 5 | **Isi nilai kosong** | Kalau `change_24h` kosong, diisi 0 — karena kosong dan nol berbeda maknanya dalam statistik. |
+
+**Hasilnya:** Data Silver jumlah barisnya lebih sedikit dari Bronze (yang rusak sudah dibuang),
+tapi kualitasnya jauh lebih baik dan siap untuk dianalisis.
+
+---
+
+### 🥇 Gold Layer — "Piring Siap Saji"
+
+**Analogi:** Bahan yang sudah bersih dari dapur persiapan sekarang dimasak menjadi hidangan.
+Ini yang langsung disajikan ke pelanggan (dosen, dashboard, pengambil keputusan).
+
+**Dalam sistem kita ada 5 "hidangan" (tabel Gold):**
+
+#### Tabel 1 & 2: Reproduksi Analisis ETS (sudah ada, jadi lebih akurat)
+
+| Tabel | Isi | Bedanya dari ETS |
+|---|---|---|
+| `crypto_stats` | Rata-rata, min, max, standar deviasi harga BTC/ETH/BNB | Di ETS data bisa duplikat → rata-rata bisa meleset. Di sini sudah bersih. |
+| `crypto_hourly_volatility` | Seberapa besar perubahan harga tiap jam | Metode sama dengan ETS, tapi input-nya data Silver yang sudah bersih. |
+
+#### Tabel 3, 4, 5: Analisis Baru yang Tidak Bisa Dibuat di ETS
+
+**`crypto_spike_alerts` — Deteksi Lonjakan Harga Tidak Normal**
+
+> Bayangkan harga BTC rata-rata Rp 1 miliar dengan variasi normal ±Rp 50 juta.
+> Tiba-tiba harga menyentuh Rp 1,2 miliar — itu sudah di luar batas normal.
+> Tabel ini otomatis menandai kejadian seperti itu sebagai **"anomali"**.
+> Cara ukurnya disebut z-score: kalau harga menyimpang lebih dari 2× standar deviasi,
+> maka itu dianggap spike.
+
+*Kenapa tidak bisa di ETS?* Karena data duplikat membuat standar deviasi palsu,
+sehingga batas "normal" pun tidak akurat.
+
+**`crypto_news_price_join` — Berita vs Harga**
+
+> Tabel ini menggabungkan dua sumber data yang sebelumnya terpisah:
+> data harga (dari API) dan data berita (dari RSS).
+> Pertanyaan yang dijawab: **"Pada jam berapa banyak berita muncul, dan apakah
+> saat itu harga sedang naik atau turun?"**
+
+*Kenapa tidak bisa di ETS?* ETS tidak pernah menggabungkan data API dan RSS.
+Keduanya dianalisis sendiri-sendiri.
+
+**`crypto_price_trend` — Setiap Momen Harga: Naik, Turun, atau Stabil?**
+
+> Untuk setiap data harga yang masuk, sistem membandingkan dengan harga
+> sebelumnya. Kalau naik lebih dari 1% → **NAIK**. Turun lebih dari 1% → **TURUN**.
+> Sisanya → **STABIL**. Hasilnya adalah rekaman tren harga momen per momen.
+
+*Kenapa tidak bisa di ETS?* Perbandingan dengan data sebelumnya (disebut `lag()`)
+membutuhkan waktu yang sudah diformat dengan benar. Di ETS waktu masih berupa teks,
+bukan format waktu yang bisa diurutkan.
+
+---
+
+### ⏱️ Time Travel — "Mesin Waktu Data"
+
+**Analogi:** Bayangkan kamu mengedit dokumen Word dan menyimpan — versi lama hilang.
+Tapi kalau kamu pakai Google Docs, ada **riwayat perubahan**: kamu bisa klik "lihat
+versi 3 hari lalu" dan dokumen kembali ke kondisi itu. Itulah Time Travel di Delta Lake.
+
+**Yang kita demonstrasikan:**
+
+1. Data Silver pertama kali ditulis → ini **Versi 0**
+2. Kita ubah semua kategori harga `BNB_HIGH` menjadi `BNB_RELABELED`
+   (simulasi koreksi label oleh tim data) → ini **Versi 1**
+3. Meski data sudah berubah, **Versi 0 masih bisa dibaca**:
+
+```
+Versi 1 (sekarang):   BNB_RELABELED = 17 baris   ← yang terbaru
+Versi 0 (sebelumnya): BNB_HIGH      = 17 baris   ← masih bisa diakses!
+```
+
+**Kenapa penting untuk bisnis?**
+- Kalau ada bug di pipeline, bisa **rollback** ke data sebelum bug
+- Bisa **audit**: "data kita tanggal sekian jam sekian seperti apa?"
+- Di HDFS/JSON seperti ETS, begitu file ditimpa → data lama **hilang selamanya**
+
+---
+
+### 💡 Refleksi: Kenapa Lakehouse Lebih Baik dari Sekedar HDFS?
+
+| Kemampuan | HDFS + JSON (ETS) | Delta Lake (Lakehouse) |
+|---|---|---|
+| Data rusak di tengah proses | File bisa setengah-setengah, tidak ada rollback | Transaksi ACID — berhasil semua atau gagal semua |
+| Lihat data versi sebelumnya | ❌ Tidak bisa | ✅ Time Travel (`versionAsOf`) |
+| Kolom baru merusak data lama | ❌ Harus ingest ulang semua | ✅ `mergeSchema` — kolom baru ditambah mulus |
+| Data duplikat | ❌ Tidak terdeteksi | ✅ `MERGE INTO` untuk upsert |
+| Analisis lambat (baca semua file) | ❌ Selalu baca semua | ✅ Hanya baca kolom/baris yang relevan |
+| Audit siapa ubah apa kapan | ❌ Tidak ada | ✅ `DESCRIBE HISTORY` |
+
+**Kesimpulan satu kalimat:**
+> *Delta Lake mengubah HDFS dari sekedar "tempat simpan file" menjadi
+> "database yang bisa di-time-travel, ACID, dan schema-aware" —
+> tanpa harus pindah infrastruktur.*
+
+---
+
 ## 1. Diagram Arsitektur: Sebelum vs Sesudah
 
 ### SEBELUM (Pipeline ETS)
