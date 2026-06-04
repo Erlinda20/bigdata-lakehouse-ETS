@@ -217,14 +217,23 @@ def bonus_mllib(vol_by_hour: DataFrame, news_by_hour: DataFrame,
                 .orderBy("hour_utc"))
 
     # Linear Regression: n_articles per jam → avg_abs_change_pct
+    # Butuh minimal 2 titik data dan variasi pada x agar OLS bisa konvergen.
+    # Kalau tidak cukup, skip LR dan isi None — dashboard akan sembunyikan panel.
     lr_data = combined.select(
         F.col("avg_abs_change_pct").cast("double").alias("label"),
         F.col("n_articles").cast("double").alias("n_articles"),
     )
-    lr_assembler = VectorAssembler(inputCols=["n_articles"], outputCol="features")
-    lr_ready = lr_assembler.transform(lr_data)
-    lr = LinearRegression(featuresCol="features", labelCol="label")
-    lr_model = lr.fit(lr_ready)
+    n_lr = lr_data.count()
+    x_distinct = lr_data.select("n_articles").distinct().count()
+    lr_model = None
+    if n_lr >= 2 and x_distinct >= 2:
+        lr_assembler = VectorAssembler(inputCols=["n_articles"], outputCol="features")
+        lr_ready = lr_assembler.transform(lr_data)
+        lr = LinearRegression(featuresCol="features", labelCol="label", maxIter=20)
+        lr_model = lr.fit(lr_ready)
+    else:
+        print(f"[MLlib] LinearRegression dilewati: hanya {n_lr} baris, "
+              f"{x_distinct} nilai x berbeda (butuh ≥2 keduanya).")
 
     # ── K-Means per event harga (lebih banyak data points) ───────────────
     use_events = df_api is not None and df_api.count() >= 3
@@ -243,9 +252,13 @@ def bonus_mllib(vol_by_hour: DataFrame, news_by_hour: DataFrame,
             inputCols=["price_usd", "abs_change"], outputCol="raw_features")
         km_raw = raw_asm.transform(km_input)
 
-        # StandardScaler: price_usd (ribuan) vs abs_change (kecil) harus seimbang
+        # StandardScaler: price_usd (ribuan) vs abs_change (kecil) harus seimbang.
+        # withMean=True butuh variance > 0 — kalau semua nilai identik (1 harga saja)
+        # pembagian dengan std=0 menyebabkan hang. Pakai withStd saja sebagai fallback.
+        price_distinct = km_input.select("price_usd").distinct().count()
+        use_mean = price_distinct > 1
         scaler = StandardScaler(inputCol="raw_features", outputCol="features",
-                                withStd=True, withMean=True)
+                                withStd=True, withMean=use_mean)
         km_scaled = scaler.fit(km_raw).transform(km_raw)
 
         kmeans = KMeans(k=k, seed=42, featuresCol="features", predictionCol="market_regime")
@@ -289,9 +302,8 @@ def bonus_mllib(vol_by_hour: DataFrame, news_by_hour: DataFrame,
 
     clustered = combined.withColumn("hour_regime", F.lit(None).cast("int"))
 
-    mllib_summary = {
-        "kmeans": km_summary,
-        "linear_regression": {
+    if lr_model is not None:
+        lr_summary = {
             "slope_n_articles": float(lr_model.coefficients[0]),
             "intercept": float(lr_model.intercept),
             "r2": float(lr_model.summary.r2),
@@ -301,6 +313,15 @@ def bonus_mllib(vol_by_hour: DataFrame, news_by_hour: DataFrame,
                 "R² mendekati 0 berarti korelasi lemah, mendekati 1 berarti kuat."
             ),
         }
+    else:
+        lr_summary = {
+            "status": "skipped",
+            "reason": f"Data belum cukup ({n_lr} baris, {x_distinct} nilai x unik — butuh ≥2 keduanya)",
+        }
+
+    mllib_summary = {
+        "kmeans": km_summary,
+        "linear_regression": lr_summary,
     }
     return clustered, mllib_summary
 
