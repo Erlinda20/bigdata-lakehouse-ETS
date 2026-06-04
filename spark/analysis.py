@@ -42,6 +42,21 @@ HASIL_PATH = "/data/crypto/hasil"
 DASHBOARD_OUT = Path(__file__).parent.parent / "dashboard" / "data" / "spark_results.json"
 
 
+def _short_path(path: str) -> str:
+    """Konversi path Windows ke format 8.3 (tanpa spasi) agar JVM bisa spawn
+    subprocess Python dengan benar. Contoh:
+        C:\\Institut Teknologi... → C:\\INSTIT~1\\TEKNOL~1\\...
+    Tanpa ini PySpark memotong path di spasi → 'Teknologi' is not recognized.
+    """
+    try:
+        import ctypes
+        buf = ctypes.create_unicode_buffer(32768)
+        ctypes.windll.kernel32.GetShortPathNameW(path, buf, len(buf))
+        return buf.value or path
+    except Exception:
+        return path
+
+
 def build_spark() -> SparkSession:
     import os
     import sys
@@ -49,9 +64,11 @@ def build_spark() -> SparkSession:
     hadoop_home = os.environ.get("HADOOP_HOME", r"C:\hadoop")
     os.environ["HADOOP_HOME"] = hadoop_home
     os.environ["PATH"] = hadoop_home + r"\bin;" + os.environ.get("PATH", "")
-    # Pastikan PySpark pakai Python dari venv yang aktif
-    os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
-    os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
+    # Gunakan short path (8.3) agar JVM bisa spawn Python tanpa gagal pada
+    # path yang mengandung spasi (mis. "C:\Institut Teknologi Sepuluh Nopember\...")
+    py_short = _short_path(sys.executable)
+    os.environ["PYSPARK_PYTHON"] = py_short
+    os.environ["PYSPARK_DRIVER_PYTHON"] = py_short
 
     return (SparkSession.builder
             .appName("CryptoWatch-Analysis")
@@ -109,12 +126,16 @@ def load_data(spark: SparkSession, staging_dir: Path) -> tuple[DataFrame, DataFr
             f"Pastikan consumer sudah flush (tunggu minimal 3 menit)."
         )
 
-    df_api = (spark.read
-              .option("multiLine", "true")
-              .json(str(api_local).replace("\\", "/")))
-    df_rss = (spark.read
-              .option("multiLine", "true")
-              .json(str(rss_local).replace("\\", "/")))
+    # Baca hanya folder yang benar-benar berisi file — spark.read.json pada
+    # folder kosong menyebabkan UNABLE_TO_INFER_SCHEMA dan crash.
+    df_api = (spark.read.option("multiLine", "true")
+              .json(str(api_local).replace("\\", "/"))
+              if n_api > 0 else spark.createDataFrame([], schema="symbol STRING"))
+
+    df_rss = (spark.read.option("multiLine", "true")
+              .json(str(rss_local).replace("\\", "/"))
+              if n_rss > 0 else spark.createDataFrame([], schema="source STRING"))
+
     return df_api, df_rss
 
 
