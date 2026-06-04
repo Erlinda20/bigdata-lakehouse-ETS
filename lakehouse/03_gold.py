@@ -8,10 +8,9 @@ import os
 def build_spark(app_name="Gold-Crypto"):
     builder = SparkSession.builder.appName(app_name) \
         .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
-        .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog") \
-        .config("spark.hadoop.fs.defaultFS", "hdfs://namenode:8020")
+        .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog")
 
-    spark = configure_spark_with_delta_pip(builder, extra_packages=["io.delta:delta-spark_2.12:2.2.0"]) \
+    spark = configure_spark_with_delta_pip(builder, extra_packages=["io.delta:delta-spark_2.12:3.1.0"]) \
         .getOrCreate()
     return spark
 
@@ -73,13 +72,39 @@ def main():
         if os.path.exists(news_join_path):
             news = spark.read.format("delta").load(news_join_path)
             if set(["timestamp"]).issubset(df.columns) and set(["timestamp"]).issubset(news.columns):
-                # naive time-window join: news within +/- 1 hour of price spike
+                # time-window join: news within +/- 1 hour of price spike
+                # AND news text mentions the coin symbol (lower case check)
                 spikes = spark.read.format("delta").load(os.path.join(gold_dir, "crypto_spike_alerts"))
                 if "timestamp" in spikes.columns:
-                    joined = spikes.join(news, on=["symbol"], how="left")
-                    # save a simple joined table if workable
+                    from pyspark.sql import functions as F
+                    
+                    # We only attempt conditional join if spikes table has data
+                    if spikes.count() > 0:
+                        join_cond = (
+                            (F.abs(F.col("spikes.timestamp").cast("long") - F.col("news.timestamp").cast("long")) <= 3600) &
+                            (
+                                F.lower(F.col("news.title")).contains(F.lower(F.col("spikes.symbol"))) |
+                                F.lower(F.col("news.summary")).contains(F.lower(F.col("spikes.symbol")))
+                            )
+                        )
+                        joined = spikes.alias("spikes").join(news.alias("news"), join_cond, how="inner") \
+                            .select(
+                                F.col("spikes.symbol"),
+                                F.col("spikes.price_usd"),
+                                F.col("spikes.timestamp").alias("spike_time"),
+                                F.col("news.title").alias("news_title"),
+                                F.col("news.timestamp").alias("news_time")
+                            )
+                    else:
+                        # Fallback schema if no price spikes exist
+                        joined = (spikes
+                                  .withColumn("spike_time", col("timestamp"))
+                                  .withColumn("news_title", F.lit(None).cast("string"))
+                                  .withColumn("news_time", F.lit(None).cast("string"))
+                                  .select("symbol", "price_usd", "spike_time", "news_title", "news_time"))
+                    
                     joined.write.format("delta").mode("overwrite").save(os.path.join(gold_dir, "crypto_news_price_join"))
-                    print("Wrote gold/crypto_news_price_join")
+                    print(f"Wrote gold/crypto_news_price_join, rows={joined.count()}")
     except Exception as e:
         print("Skipping cross-source join: ", e)
 

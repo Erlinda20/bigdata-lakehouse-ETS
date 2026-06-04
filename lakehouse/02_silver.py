@@ -1,6 +1,6 @@
 from pyspark.sql import SparkSession
 from delta import configure_spark_with_delta_pip
-from pyspark.sql.functions import col, to_timestamp, hour
+from pyspark.sql.functions import col, to_timestamp, hour, lit
 from delta.tables import DeltaTable
 import os
 
@@ -8,8 +8,7 @@ import os
 def build_spark(app_name="Silver-Crypto"):
     builder = SparkSession.builder.appName(app_name) \
         .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
-        .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog") \
-        .config("spark.hadoop.fs.defaultFS", "hdfs://namenode:8020")
+        .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog")
 
     spark = configure_spark_with_delta_pip(builder, extra_packages=["io.delta:delta-spark_2.12:3.1.0"])\
         .getOrCreate()
@@ -105,6 +104,16 @@ def main():
 
         # Time Travel demo
         demo_time_travel(silver_all, spark)
+
+        # Demo Schema Evolution (+2 bonus)
+        print("\n=== Demo Schema Evolution ===")
+        evolved_df = combined.limit(1).withColumn("schema_notes", lit("demo schema evolution"))
+        evolved_df.write.format("delta") \
+            .mode("append") \
+            .option("mergeSchema", "true") \
+            .save(silver_all)
+        print("Schema Evolution sukses! Membaca skema baru:")
+        spark.read.format("delta").load(silver_all).printSchema()
     else:
         print("No silver parts to combine.")
 

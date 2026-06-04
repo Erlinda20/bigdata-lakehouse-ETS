@@ -22,6 +22,9 @@ import json
 import shutil
 import sys
 import tempfile
+import time
+import signal
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -223,7 +226,7 @@ def bonus_mllib(vol_by_hour: DataFrame, news_by_hour: DataFrame,
     )
     lr_assembler = VectorAssembler(inputCols=["n_articles"], outputCol="features")
     lr_ready = lr_assembler.transform(lr_data)
-    lr = LinearRegression(featuresCol="features", labelCol="label")
+    lr = LinearRegression(featuresCol="features", labelCol="label", regParam=0.01)
     lr_model = lr.fit(lr_ready)
 
     # ── K-Means per event harga (lebih banyak data points) ───────────────
@@ -287,7 +290,18 @@ def bonus_mllib(vol_by_hour: DataFrame, news_by_hour: DataFrame,
         else:
             km_summary = {"status": "skipped", "reason": f"only {n_rows} hourly rows"}
 
-    clustered = combined.withColumn("hour_regime", F.lit(None).cast("int"))
+    # Selalu hitung hour_regime jika ada minimal 2 baris data per jam
+    n_rows = combined.count()
+    if n_rows >= 2:
+        k_hour = min(3, n_rows)
+        km_asm = VectorAssembler(
+            inputCols=["avg_abs_change_pct", "n_articles"], outputCol="features")
+        km_feat = km_asm.transform(combined)
+        km_model_hour = KMeans(k=k_hour, seed=42,
+                               featuresCol="features", predictionCol="hour_regime").fit(km_feat)
+        clustered = km_model_hour.transform(km_feat).drop("features")
+    else:
+        clustered = combined.withColumn("hour_regime", F.lit(None).cast("int"))
 
     mllib_summary = {
         "kmeans": km_summary,
@@ -324,85 +338,114 @@ def save_dashboard_summary(payload: dict) -> None:
 # Main
 # ----------------------------------------------------------------------
 def main() -> int:
+    stop_event = threading.Event()
+
+    def _stop(signum, _frame):
+        print(f"\nSinyal {signum} diterima — menghentikan Spark Analysis...", file=sys.stderr)
+        stop_event.set()
+
+    signal.signal(signal.SIGINT, _stop)
+    signal.signal(signal.SIGTERM, _stop)
+
     spark = build_spark()
     spark.sparkContext.setLogLevel("WARN")
     print(f"Spark {spark.version} siap.")
 
-    staging_dir = Path(tempfile.mkdtemp(prefix="spark_hdfs_staging_"))
-    print(f"Staging dir: {staging_dir}")
+    loop_count = 0
+    while not stop_event.is_set():
+        loop_count += 1
+        print(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Iterasi Analisis #{loop_count}...", flush=True)
 
-    try:
+        staging_dir = Path(tempfile.mkdtemp(prefix="spark_hdfs_staging_"))
         try:
-            df_api, df_rss = load_data(spark, staging_dir)
+            try:
+                df_api, df_rss = load_data(spark, staging_dir)
+            except Exception as e:
+                print(f"Gagal load HDFS: {e}", file=sys.stderr)
+                # Tunggu 15 detik lalu coba lagi
+                for _ in range(15):
+                    if stop_event.is_set():
+                        break
+                    time.sleep(1)
+                continue
+
+            n_api, n_rss = df_api.count(), df_rss.count()
+            print(f"Loaded: {n_api} event API, {n_rss} event RSS")
+            if n_api == 0 and n_rss == 0:
+                print("Belum ada data — pastikan producer + consumer sudah jalan.", file=sys.stderr)
+            else:
+                print("\n=== Analisis 1: Statistik harga per koin ===")
+                stats = analisis_1_stats_per_coin(df_api)
+                stats.show(truncate=False)
+
+                print("\n=== Analisis 2: Volatilitas per jam ===")
+                vol_by_hour = analisis_2_volatility_by_hour(spark, df_api)
+                vol_by_hour.show(24, truncate=False)
+
+                print("\n=== Analisis 3: Volume berita per jam ===")
+                news_by_hour = analisis_3_news_by_hour(spark, df_rss)
+                news_by_hour.show(24, truncate=False)
+
+                print("\n=== BONUS MLlib: Clustering + Linear Regression ===")
+                clustered, mllib_summary = bonus_mllib(vol_by_hour, news_by_hour, df_api)
+                clustered.show(24, truncate=False)
+                print(f"MLlib summary: {json.dumps(mllib_summary, indent=2)}")
+
+                # Simpan hasil ke HDFS (via WebHDFS mirror dari staging)
+                save_to_hdfs_via_webhdfs(stats, "stats_per_coin", staging_dir)
+                save_to_hdfs_via_webhdfs(vol_by_hour, "volatility_by_hour", staging_dir)
+                save_to_hdfs_via_webhdfs(news_by_hour, "news_by_hour", staging_dir)
+                save_to_hdfs_via_webhdfs(clustered, "hour_regime_clusters", staging_dir)
+
+                # Simpan ringkasan untuk dashboard
+                payload = {
+                    "generated_at": datetime.now(timezone.utc).isoformat(),
+                    "n_api_events": n_api,
+                    "n_rss_events": n_rss,
+                    "stats_per_coin": df_to_records(stats),
+                    "volatility_by_hour": df_to_records(vol_by_hour),
+                    "news_by_hour": df_to_records(news_by_hour),
+                    "hour_regime_clusters": df_to_records(clustered),
+                    "mllib": mllib_summary,
+                    "interpretation": {
+                        "q1_volatile_hours": (
+                            "Lihat 3 jam teratas di `volatility_by_hour` (avg_abs_change_pct). "
+                            "Biasanya jam pembukaan bursa AS (UTC 13:00-14:00) menunjukkan lonjakan."
+                        ),
+                        "q2_news_vs_price": (
+                            f"Slope Linear Regression bernilai {mllib_summary['linear_regression']['slope_n_articles']:.6f} "
+                            f"({'positif (searah)' if mllib_summary['linear_regression']['slope_n_articles'] >= 0 else 'negatif (terbalik)'}). "
+                            "Bandingkan nilai ini dan distribusi `hour_regime_clusters` untuk "
+                            "melihat korelasi antara berita dan volatilitas pergerakan harga."
+                        ),
+                    }
+                }
+                save_dashboard_summary(payload)
         except Exception as e:
-            print(f"Gagal load HDFS: {e}", file=sys.stderr)
-            raise
+            print(f"Error di iterasi analisis: {e}", file=sys.stderr)
+        finally:
+            # Bersihkan staging dir
+            try:
+                shutil.rmtree(staging_dir, ignore_errors=True)
+            except Exception:
+                pass
 
-        n_api, n_rss = df_api.count(), df_rss.count()
-        print(f"Loaded: {n_api} event API, {n_rss} event RSS")
-        if n_api == 0 and n_rss == 0:
-            print("Belum ada data — jalankan producer + consumer dulu.", file=sys.stderr)
-            spark.stop()
-            return 1
+        # Tunggu 60 detik sebelum iterasi berikutnya, bisa di-break oleh stop_event
+        print("\nMenunggu 60 detik untuk iterasi berikutnya (Ctrl+C untuk keluar)...")
+        for _ in range(60):
+            if stop_event.is_set():
+                break
+            time.sleep(1)
 
-        print("\n=== Analisis 1: Statistik harga per koin ===")
-        stats = analisis_1_stats_per_coin(df_api)
-        stats.show(truncate=False)
-
-        print("\n=== Analisis 2: Volatilitas per jam ===")
-        vol_by_hour = analisis_2_volatility_by_hour(spark, df_api)
-        vol_by_hour.show(24, truncate=False)
-
-        print("\n=== Analisis 3: Volume berita per jam ===")
-        news_by_hour = analisis_3_news_by_hour(spark, df_rss)
-        news_by_hour.show(24, truncate=False)
-
-        print("\n=== BONUS MLlib: Clustering + Linear Regression ===")
-        clustered, mllib_summary = bonus_mllib(vol_by_hour, news_by_hour, df_api)
-        clustered.show(24, truncate=False)
-        print(f"MLlib summary: {json.dumps(mllib_summary, indent=2)}")
-
-        # Simpan hasil ke HDFS (via WebHDFS mirror dari staging)
-        save_to_hdfs_via_webhdfs(stats, "stats_per_coin", staging_dir)
-        save_to_hdfs_via_webhdfs(vol_by_hour, "volatility_by_hour", staging_dir)
-        save_to_hdfs_via_webhdfs(news_by_hour, "news_by_hour", staging_dir)
-        save_to_hdfs_via_webhdfs(clustered, "hour_regime_clusters", staging_dir)
-
-        # Simpan ringkasan untuk dashboard
-        payload = {
-            "generated_at": datetime.now(timezone.utc).isoformat(),
-            "n_api_events": n_api,
-            "n_rss_events": n_rss,
-            "stats_per_coin": df_to_records(stats),
-            "volatility_by_hour": df_to_records(vol_by_hour),
-            "news_by_hour": df_to_records(news_by_hour),
-            "hour_regime_clusters": df_to_records(clustered),
-            "mllib": mllib_summary,
-            "interpretation": {
-                "q1_volatile_hours": (
-                    "Lihat 3 jam teratas di `volatility_by_hour` (avg_abs_change_pct). "
-                    "Biasanya jam pembukaan bursa AS (UTC 13:00-14:00) menunjukkan lonjakan."
-                ),
-                "q2_news_vs_price": (
-                    "Bandingkan slope Linear Regression (`mllib.linear_regression.slope_n_articles`) "
-                    "dan distribusi `hour_regime_clusters`. "
-                    "Slope positif + cluster 'bergejolak' beririsan dengan jam berita padat = "
-                    "berita searah dengan pergerakan harga."
-                ),
-            }
-        }
-        save_dashboard_summary(payload)
-    finally:
-        spark.stop()
-        # Bersihkan staging dir
-        try:
-            shutil.rmtree(staging_dir, ignore_errors=True)
-        except Exception:
-            pass
-
-    print("\nDone.")
+    print("\nMenghentikan Spark Session...")
+    spark.stop()
+    print("Spark Analysis dihentikan bersih.")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        print("\n[INFO] Dihentikan oleh pengguna (KeyboardInterrupt). Keluar bersih...")
+        sys.exit(0)

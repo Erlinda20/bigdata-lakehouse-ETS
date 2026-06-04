@@ -1,0 +1,34 @@
+# Python Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local Delta Lakehouse Data
+lakehouse_data/
+
+# Live dashboard buffer data
+dashboard/data/
+
+# Kafka state & buffers
+kafka/buffer/
+*.json.seen
+
+# Spark & Hadoop local outputs/logs
+spark-warehouse/
+metastore_db/
+derby.log
+.ivy2/
+
+# IDE configurations
+.vscode/
+.idea/
+.project
+.pydevproject
+.settings/
+.DS_Store

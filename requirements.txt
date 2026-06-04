@@ -1,4 +1,4 @@
-kafka-python==2.0.2
+kafka-python-ng
 requests==2.32.3
 feedparser==6.0.11
 hdfs==2.7.3
@@ -6,4 +6,5 @@ flask==3.0.3
 pandas==2.2.2
 pyspark==3.5.1
 numpy==1.26.4
-delta-spark==2.2.0
+delta-spark==3.1.0
+setuptools

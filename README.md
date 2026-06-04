@@ -368,6 +368,51 @@ Buka **http://localhost:5000**. Dashboard akan:
 - Menampilkan 10 berita terbaru
 - **Auto-refresh setiap 30 detik**
 
+
+---
+
+## 🏠 Modul Data Lakehouse (Delta Lake Upgrade)
+
+Proyek ini telah ditingkatkan dari Data Lake tradisional menjadi **Data Lakehouse** berbasis **Delta Lake** dengan skema **Medallion Architecture** (Bronze ➔ Silver ➔ Gold). Dokumentasi lengkap untuk modul ini dapat diakses di [README_lakehouse.md](file:///home/zxwf/bigdata-lakehouse-ETS/lakehouse/README_lakehouse.md).
+
+### ⚙️ Setup & Instalasi
+Instal dependensi Delta Lake (jika belum):
+```bash
+pip install -r requirements.txt
+```
+
+### 🏃 Urutan Menjalankan Pipeline Lakehouse
+Dari terminal (pastikan venv aktif), jalankan modul-modul berikut secara berurutan:
+
+#### 1) Bronze Layer (Raw Data Ingest)
+Membaca data mentah dari HDFS (`hdfs://localhost:9000/data/crypto/...`) dan menulisnya ke format Delta raw.
+* **Menggunakan HDFS**:
+  ```bash
+  python3 lakehouse/01_bronze.py
+  ```
+* **Local Fallback (jika Hadoop mati)**:
+  ```bash
+  python3 lakehouse/01_bronze.py --use-local ./sample_json/crypto_api ./sample_json/crypto_rss
+  ```
+
+#### 2) Silver Layer (Data Cleaning & Time Travel Demo)
+Membersihkan data kotor, membuang duplikasi, memvalidasi skema, dan mendemonstrasikan **Delta Time Travel** (mengecek history versi tabel).
+```bash
+python3 lakehouse/02_silver.py
+```
+
+#### 3) Gold Layer (Business Analytics & Insights)
+Melakukan join berbasis time-window antara data harga dan berita RSS, menghitung statistik volatilitas per jam, serta mendeteksi anomali harga (spike alerts).
+```bash
+python3 lakehouse/03_gold.py
+```
+
+### 🔍 Cara Verifikasi & Melihat Hasil Tabel Gold
+Jalankan script pembantu untuk langsung memprint isi tabel Delta Gold di terminal Anda:
+```bash
+python3 check_gold.py
+```
+
 ---
 
 ## 🐧 Cara Menjalankan di WSL / Ubuntu
@@ -461,9 +506,27 @@ python3 dashboard/app.py
 ```
 Akses dashboard di **http://localhost:5000**
 
+**Terminal 6 — Lakehouse Pipeline (Bronze ➔ Silver ➔ Gold):**
+```bash
+source .venv/bin/activate
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+
+# 1. Jalankan Ingest ke Bronze
+python3 lakehouse/01_bronze.py
+
+# 2. Jalankan Transformasi & Time Travel ke Silver
+python3 lakehouse/02_silver.py
+
+# 3. Jalankan Agregasi & Analisis ke Gold
+python3 lakehouse/03_gold.py
+
+# 4. Verifikasi Data Gold
+python3 check_gold.py
+```
+
 ## 🧰 Ringkasan Terminal yang Harus Tetap Running
 
-Saat demo, kamu idealnya punya **6 terminal** yang aktif bersamaan:
+Saat demo, kamu idealnya punya **6 terminal** yang aktif bersamaan (ditambah terminal interaktif/Lakehouse):
 
 | # | Terminal | Perintah | Catatan |
 |---|----------|----------|---------|
@@ -473,6 +536,7 @@ Saat demo, kamu idealnya punya **6 terminal** yang aktif bersamaan:
 | 4 | Dashboard | `python dashboard/app.py` | Biarkan jalan |
 | 5 | Spark (sesekali) | `python spark/analysis.py` | Run setelah data terkumpul |
 | 6 | Bebas (verifikasi) | `docker exec ...` | Untuk cek HDFS |
+| 7 | Lakehouse (batch) | `python3 lakehouse/01_bronze.py` dst. | Dijalankan berurutan (Bronze ➔ Silver ➔ Gold) |
 
 Docker Desktop juga harus tetap running di background (kafka + hadoop stack).
 
@@ -568,12 +632,47 @@ docker exec -it kafka-broker kafka-consumer-groups \
     --describe --group crypto-hdfs-sink --bootstrap-server localhost:9092
 ```
 
----
+### 🏠 Screenshot Modul Lakehouse (Delta Lake Upgrade)
+
+Berikut adalah bukti eksekusi modul Lakehouse dari Bronze, Silver, hingga Gold layer beserta fitur Delta Lake:
+
+#### 1) Bronze Layer (Raw Data Ingest)
+* **Bronze 1 — Ingestion Ke Bronze**: Menunjukkan proses pemuatan data mentah (raw) dari HDFS/JSON lokal ke tabel Delta Bronze.
+  ![Bronze 1](docs/screenshots/Bronze.png)
+* **Bronze 2 — Verifikasi Skema & Delta Directory**: Tampilan skema data mentah dan struktur folder metadata transaction log Delta.
+  ![Bronze 2](docs/screenshots/Bronze2.png)
+
+#### 2) Silver Layer (Data Cleaning & Time Travel)
+* **Silver 1 — Data Cleaning**: Penghapusan duplikat, penyelarasan tipe data, dan pembuangan nilai null.
+  ![Silver 1](docs/screenshots/Silver.png)
+* **Silver 2 — Schema Standardization**: Validasi tipe kolom data API dan RSS ke tipe timestamp standar.
+  ![Silver 2](docs/screenshots/Silver2.png)
+* **Silver 3 — Delta Table History**: Riwayat transaksi (commits) yang dicatat secara ACID oleh Delta Engine.
+  ![Silver 3](docs/screenshots/Silver3.png)
+* **Silver 4 — Delta Time Travel Demo**: Demonstrasi query data dari versi historis terdahulu (`versionAsOf = 0`).
+  ![Silver 4](docs/screenshots/Silver4.png)
+
+#### 3) Gold Layer (Business Analytics & Aggregations)
+* **Gold 1 — Agregasi crypto_stats**: Pengelompokan statistik harga rata-rata, min, max, dan deviasi standar per koin.
+  ![Gold 1](docs/screenshots/Gold.png)
+* **Gold 2 — Agregasi crypto_hourly_volatility**: Perhitungan volatilitas harga rata-rata per jam.
+  ![Gold 2](docs/screenshots/Gold2.png)
+* **Gold 3 — Anomali crypto_spike_alerts**: Penerapan rumus Z-Score (> 2) untuk mendeteksi event anomali harga ekstrem.
+  ![Gold 3](docs/screenshots/Gold3.png)
+* **Gold 4 — Join Korelasi Berita & Spike**: Hasil join temporal berbasis window time-window $\pm 1$ jam untuk artikel berita pendukung spike harga.
+  ![Gold 4](docs/screenshots/Gold4.png)
+* **Gold 5 — Output Verifikasi crypto_stats**: Isi data tabel Delta Gold `crypto_stats`.
+  ![Gold 5](docs/screenshots/Gold5.png)
+* **Gold 6 — Output Verifikasi crypto_hourly_volatility**: Hasil data tabel Delta Gold `crypto_hourly_volatility` di terminal.
+  ![Gold 6](docs/screenshots/Gold6.png)
+* **Gold 7 — Output Akhir Pipeline Gold**: Eksekusi utuh script `03_gold.py` hingga sukses menulis seluruh tabel agregasi.
+  ![Gold 7](docs/screenshots/Gold7.png)
 
 ## ✨ Bonus yang Dikejar (+10 poin)
 
 | Bonus | Poin | Lokasi Implementasi |
 |-------|------|---------------------|
+| **Delta Lakehouse Upgrade** — Medallion Architecture (Bronze ➔ Silver ➔ Gold) + Schema Enforcement + Delta Time Travel Demo | **+10** | `lakehouse/` · `01_bronze.py`, `02_silver.py`, `03_gold.py` |
 | **Spark MLlib** — K-Means clustering jam (3 regime) + Linear Regression korelasi artikel↔volatilitas | **+5** | `spark/analysis.py::bonus_mllib()` · `spark/analysis.ipynb` cell "Bonus MLlib" |
 | **Dashboard chart interaktif** — Chart.js line+bar (volatilitas vs volume berita per jam) dengan dua axis Y | **+3** | `dashboard/static/app.js::renderHourlyChart()` · `dashboard/templates/index.html` |
 | **HDFS via library Python** — consumer pakai `hdfs.InsecureClient`, **bukan** `subprocess.run(["hdfs","dfs","-put"])` | **+2** | `kafka/consumer_to_hdfs.py::TopicSink.flush_to_hdfs()` |
@@ -625,6 +724,14 @@ SPARK
 [ ] MLlib (K-Means + LinearRegression) berjalan
 [ ] hdfs dfs -ls /data/crypto/hasil/ → 4 sub-folder
 [ ] dashboard/data/spark_results.json ada
+
+LAKEHOUSE (DELTA LAKE)
+[ ] pip install delta-spark terinstal dalam virtual environment
+[ ] python3 lakehouse/01_bronze.py berjalan — menulis ke ./lakehouse_data/bronze/
+[ ] python3 lakehouse/02_silver.py berjalan — membersihkan data + demo Time Travel sukses
+[ ] python3 lakehouse/03_gold.py berjalan — kalkulasi statistik, volatilitas, spike alert & news join sukses
+[ ] python3 check_gold.py menampilkan output keempat tabel Gold Delta Lake di terminal
+[ ] Direktori ./lakehouse_data/ ter-exclude oleh .gitignore
 
 DASHBOARD
 [ ] python dashboard/app.py berjalan
