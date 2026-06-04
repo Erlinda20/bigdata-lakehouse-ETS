@@ -20,7 +20,8 @@ Mengapa Gold bisa melakukan lebih dari analisis ETS?
 Cara menjalankan:
     python lakehouse/03_gold.py
 
-# [M Faqih Ridho — 5027241123]: implementasi Gold layer.
+# [Ahmad Yazid Arifuddin — 5027241040]: implementasi Gold layer - Reporduksi.
+# [Ahmad Wildan Fawwaz — 5027241001]: implementasi Gold layer - Enhanced.
 """
 
 import os
