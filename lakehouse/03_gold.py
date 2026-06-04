@@ -34,6 +34,24 @@ from delta import configure_spark_with_delta_pip
 
 
 # ---------------------------------------------------------------------------
+# Bootstrap lingkungan Windows: hadoop.dll di PATH + stdout UTF-8
+# ---------------------------------------------------------------------------
+def _bootstrap_windows_env() -> None:
+    if os.name == "nt":
+        hadoop_bin = os.path.join(os.environ.get("HADOOP_HOME", r"C:\hadoop"), "bin")
+        if os.path.isdir(hadoop_bin) and hadoop_bin.lower() not in os.environ.get("PATH", "").lower():
+            os.environ["PATH"] = hadoop_bin + os.pathsep + os.environ.get("PATH", "")
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+
+
+_bootstrap_windows_env()
+
+
+# ---------------------------------------------------------------------------
 # Konfigurasi path
 # ---------------------------------------------------------------------------
 HDFS_NAMENODE      = "hdfs://namenode:8020"
@@ -111,49 +129,39 @@ def gold_crypto_stats(df_api: DataFrame) -> DataFrame:
 
 # ---------------------------------------------------------------------------
 # GOLD 2 (REPRO): crypto_hourly_volatility
-# Mereproduksi analisis_2 dari spark/analysis.py — volatilitas per jam
-# Enhancement vs ETS: di sini pakai lag() Window Function untuk hitung
-# actual price change antar observasi, bukan hanya change_24h dari API.
+# Mereproduksi analisis_2 dari spark/analysis.py — volatilitas per jam.
+# Metode SAMA dengan ETS: AVG(ABS(change_24h)) per jam. Bedanya hanya pada
+# kualitas input (Silver bersih) sehingga agregat lebih akurat.
 # ---------------------------------------------------------------------------
 def gold_hourly_volatility(df_api: DataFrame) -> DataFrame:
     """
-    Volatilitas harga per jam menggunakan Window Function (lag).
-    Di ETS, analisis_2 memakai change_24h dari field API — yang merupakan
-    nilai kumulatif 24 jam. Tabel ini menghitung perubahan aktual antar
-    observasi (per polling interval) menggunakan lag(), lebih akurat.
+    REPRO analisis_2 ETS: volatilitas per jam = AVG(ABS(change_24h)).
+
+    Mereproduksi metode ETS (spark/analysis.py::analisis_2_volatility_by_hour)
+    secara SETIA — yaitu rata-rata |change_24h| per jam — namun dijalankan di
+    atas Silver yang sudah bersih (tanpa duplikat, timestamp ter-cast) sehingga
+    agregat lebih akurat dibanding ETS yang membaca JSON mentah.
+
+    Catatan: versi berbasis lag() (perubahan antar observasi) sengaja TIDAK
+    dipakai di sini agar tabel ini tetap menjadi reproduksi murni. Analisis
+    lag() disediakan terpisah di tabel ENHANCED gold/crypto_price_trend.
     """
-    print("\n[Gold] Membuat gold/crypto_hourly_volatility (REPRO + improved ETS)...")
+    print("\n[Gold] Membuat gold/crypto_hourly_volatility (REPRO analisis_2 ETS)...")
 
-    if "timestamp" not in df_api.columns:
-        print("[Gold] Kolom timestamp tidak ditemukan — skip hourly_volatility.")
-        return df_api.limit(0)
-
-    # Window per simbol, diurutkan berdasarkan timestamp
-    w = Window.partitionBy("symbol").orderBy("timestamp")
-
-    df_with_lag = (
-        df_api
-        .withColumn("prev_price", F.lag("price_usd", 1).over(w))
-        .withColumn(
-            "pct_change",
-            F.when(
-                F.col("prev_price").isNotNull() & (F.col("prev_price") != 0),
-                (F.col("price_usd") - F.col("prev_price")) / F.col("prev_price") * 100
-            ).otherwise(None)
-        )
-    )
-
-    # Pastikan kolom hour_utc tersedia
-    if "hour_utc" not in df_with_lag.columns:
-        df_with_lag = df_with_lag.withColumn("hour_utc", F.hour(F.col("timestamp")))
+    if "hour_utc" not in df_api.columns:
+        if "timestamp" in df_api.columns:
+            df_api = df_api.withColumn("hour_utc", F.hour(F.col("timestamp")))
+        else:
+            print("[Gold] Kolom hour_utc/timestamp tidak ditemukan — skip hourly_volatility.")
+            return df_api.limit(0)
 
     vol = (
-        df_with_lag
-        .filter(F.col("pct_change").isNotNull())
+        df_api
+        .filter(F.col("change_24h").isNotNull())
         .groupBy("hour_utc")
         .agg(
-            F.round(F.avg(F.abs(F.col("pct_change"))), 4).alias("avg_abs_pct_change"),
-            F.round(F.max(F.abs(F.col("pct_change"))), 4).alias("max_abs_pct_change"),
+            F.round(F.avg(F.abs(F.col("change_24h"))), 4).alias("avg_abs_pct_change"),
+            F.round(F.max(F.abs(F.col("change_24h"))), 4).alias("max_abs_pct_change"),
             F.round(F.stddev("price_usd"), 2).alias("stddev_price_usd"),
             F.count("*").alias("n_observations"),
         )
@@ -245,18 +253,27 @@ def gold_news_price_join(
     """
     print("\n[Gold] Membuat gold/crypto_news_price_join (ENHANCED + bonus cross-source)...")
 
-    if df_spikes.count() == 0:
-        print("[Gold] Tidak ada spike — membuat tabel news_volume_by_hour sebagai alternatif.")
-        # Alternatif: volume berita per jam untuk semua simbol
-        if "hour_utc" not in df_rss.columns:
-            df_rss = df_rss.withColumn("hour_utc", F.hour(F.col("timestamp")))
-        alt = (
-            df_rss
-            .groupBy("hour_utc", "source")
-            .agg(F.count("*").alias("n_articles"))
-            .orderBy("hour_utc", F.desc("n_articles"))
+    # Volume berita per jam SELALU dihitung lebih dulu, dengan nama kolom yang
+    # konsisten (n_news_articles, n_distinct_sources). Ini memastikan skema
+    # tabel Gold tetap sama baik saat ada spike maupun tidak — penting agar
+    # konsumen hilir (dashboard) tidak rusak karena nama kolom berubah.
+    rss_with_hour = df_rss
+    if "hour_utc" not in rss_with_hour.columns:
+        rss_with_hour = rss_with_hour.withColumn("hour_utc", F.hour(F.col("timestamp")))
+
+    news_vol = (
+        rss_with_hour
+        .groupBy("hour_utc")
+        .agg(
+            F.count("*").alias("n_news_articles"),
+            F.countDistinct("source").alias("n_distinct_sources"),
         )
-        return alt
+    )
+
+    if df_spikes.count() == 0:
+        print("[Gold] Tidak ada spike — tabel berisi volume berita per jam "
+              "(skema kolom konsisten dengan kasus ada-spike).")
+        return news_vol.orderBy("hour_utc")
 
     # Ekstrak jam dari spike jika belum ada
     spikes_with_hour = df_spikes
@@ -264,23 +281,6 @@ def gold_news_price_join(
         spikes_with_hour = spikes_with_hour.withColumn(
             "hour_utc", F.hour(F.col("timestamp"))
         )
-
-    # Ekstrak jam dari RSS jika belum ada
-    rss_with_hour = df_rss
-    if "hour_utc" not in rss_with_hour.columns:
-        rss_with_hour = rss_with_hour.withColumn(
-            "hour_utc", F.hour(F.col("timestamp"))
-        )
-
-    # Hitung volume berita per jam
-    news_vol = (
-        rss_with_hour
-        .groupBy("hour_utc")
-        .agg(
-            F.count("*").alias("n_news_articles"),
-            F.count(F.distinct("source")).alias("n_distinct_sources"),
-        )
-    )
 
     # Join spike dengan volume berita per jam yang sama
     joined = (
@@ -425,7 +425,7 @@ def main():
         print("=" * 60)
         gold_tables = [
             ("crypto_stats",              "REPRO",    "Statistik avg/min/max/stddev per simbol"),
-            ("crypto_hourly_volatility",  "REPRO",    "Volatilitas aktual (lag) per jam"),
+            ("crypto_hourly_volatility",  "REPRO",    "AVG(ABS(change_24h)) per jam (repro ETS)"),
             ("crypto_spike_alerts",       "ENHANCED", "Anomali harga: |z-score| > 2"),
             ("crypto_news_price_join",    "ENHANCED", "Cross-source: spike + volume berita"),
             ("crypto_price_trend",        "ENHANCED", "Tren NAIK/TURUN/STABIL per simbol"),
@@ -448,8 +448,9 @@ def main():
         print("    Gold: Silver sudah de-dup → avg/stddev akurat")
         print()
         print("  ETS analisis_2 (volatility by hour) → gold/crypto_hourly_volatility")
-        print("    Perbedaan: ETS pakai change_24h dari field API (nilai kumulatif 24 jam)")
-        print("    Gold: pakai lag() Window Function → perubahan antar observasi lebih granular")
+        print("    Metode SAMA: AVG(ABS(change_24h)) per jam (reproduksi setia)")
+        print("    Gold: input Silver bersih (tanpa duplikat) → agregat lebih akurat")
+        print("    Analisis lag() granular dipindah ke ENHANCED gold/crypto_price_trend")
         print()
         print("  ETS analisis_3 (news by hour) → gold/crypto_news_price_join")
         print("    Perbedaan: ETS hanya count artikel per jam, tanpa korelasi ke harga")

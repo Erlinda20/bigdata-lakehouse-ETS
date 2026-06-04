@@ -46,6 +46,24 @@ from delta.tables import DeltaTable
 
 
 # ---------------------------------------------------------------------------
+# Bootstrap lingkungan Windows: hadoop.dll di PATH + stdout UTF-8
+# ---------------------------------------------------------------------------
+def _bootstrap_windows_env() -> None:
+    if os.name == "nt":
+        hadoop_bin = os.path.join(os.environ.get("HADOOP_HOME", r"C:\hadoop"), "bin")
+        if os.path.isdir(hadoop_bin) and hadoop_bin.lower() not in os.environ.get("PATH", "").lower():
+            os.environ["PATH"] = hadoop_bin + os.pathsep + os.environ.get("PATH", "")
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+
+
+_bootstrap_windows_env()
+
+
+# ---------------------------------------------------------------------------
 # Konfigurasi path
 # ---------------------------------------------------------------------------
 HDFS_NAMENODE   = "hdfs://namenode:8020"

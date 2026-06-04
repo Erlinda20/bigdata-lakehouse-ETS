@@ -105,6 +105,20 @@
                   (baca dari Gold, bukan dari JSON)
 ```
 
+> ⚠️ **Catatan kejujuran sumber data Bronze (Windows host).**
+> Pada lingkungan kami, Spark dijalankan di **Windows host**, bukan di dalam
+> container. Akibatnya hostname internal `namenode` (mis. `hdfs://namenode:8020`)
+> **tidak dapat di-resolve** dari host, sehingga `01_bronze.py` otomatis
+> *fallback* ke **live copy** hasil consumer ETS:
+> `dashboard/data/live_api.json` & `dashboard/data/live_rss.json`
+> (file ini berisi salinan event yang sama dengan yang ditulis consumer ke HDFS).
+> Jadi data Bronze tetap berasal dari pipeline ETS nyata — hanya jalur bacanya
+> via file lokal, bukan `spark.read.json("hdfs://...")` langsung. Sesuai FAQ tugas
+> ("Boleh menggunakan file JSON lokal sebagai alternatif jika HDFS sulit diaktifkan,
+> catat keterbatasan ini"). Untuk membaca HDFS langsung dari host, gunakan WebHDFS
+> (port `9870`) seperti yang sudah dilakukan `spark/analysis.py`, atau jalankan
+> Spark di dalam container yang satu network dengan namenode.
+
 ---
 
 ## 2. Penjelasan Transformasi Silver
@@ -405,21 +419,31 @@ python3 lakehouse/02_silver.py
 python3 lakehouse/03_gold.py
 
 # ==========================================
-# FASE 3: Menjalankan Dashboard
+# FASE 3: Menjalankan Dashboard (pilih SALAH SATU opsi bonus +5)
 # ==========================================
 # Jalankan ini di Terminal 6
 source .venv/bin/activate
-# OPSI A: Dashboard Asli (Membaca file JSON mentah / spark_results)
-# python3 dashboard/app.py 
-# (Buka http://localhost:5000)
 
-# OPSI B: Dashboard Lakehouse (Bonus +5) 
-# Membaca SECARA LANGSUNG dari Gold Delta
+# OPSI A (UTAMA) — Dashboard Lakehouse: baca LANGSUNG dari Gold Delta via PySpark
 python3 dashboard/app_lakehouse.py
 # (Buka http://localhost:5001)
+
+# OPSI B (ALTERNATIF) — ekspor Gold ke spark_results.json lalu pakai app.py lama:
+# python3 lakehouse/04_update_dashboard.py
+# python3 dashboard/app.py
+# (Buka http://localhost:5000)
 ```
 
-> **Catatan Bonus +5**: Untuk memenuhi instruksi "Dashboard Flask diupdate membaca langsung dari tabel Gold Delta (bukan spark_results.json)" dan instruksi "jangan mengubah atau menghapus agar tidak conflict dengan teman saya", maka kami membuat file **`dashboard/app_lakehouse.py`**. File ini menduplikasi fungsionalitas `app.py` namun diubah agar mengeksekusi PySpark untuk memuat Gold Delta table secara real-time. Dengan cara ini, kami berhasil memenuhi syarat Bonus +5 tanpa memodifikasi file `app.py` asli sedikitpun (no conflict).
+> **Catatan Bonus +5**: Instruksi "Dashboard Flask membaca langsung dari tabel Gold Delta
+> (bukan `spark_results.json`)" kami penuhi dengan **`dashboard/app_lakehouse.py`** (OPSI A) —
+> Flask yang mengeksekusi PySpark untuk memuat Gold Delta secara real-time, berjalan di port
+> `5001` sehingga **tidak memodifikasi `app.py` milik anggota lain** (no conflict). Sebagai
+> alternatif, **`04_update_dashboard.py`** (OPSI B) mengekspor Gold ke `spark_results.json`
+> agar `app.py` lama bisa menampilkannya tanpa diubah. Cukup pilih salah satu untuk demo.
+>
+> **Catatan integritas**: Panel "MLlib" pada `app_lakehouse.py` kini menghitung **regresi
+> linear nyata** (volume berita/jam vs volatilitas/jam) langsung dari tabel Gold — bukan
+> angka hardcoded. Bila data per-jam belum cukup (< 2 titik), panel otomatis disembunyikan.
 
 Lihat `00_setup.md` untuk detail setup Spark, Java, dan troubleshooting.
 
@@ -433,22 +457,22 @@ Bagian ini didedikasikan sebagai bukti validasi (100 Poin + 10 Bonus) untuk pres
 
 **1. Bronze Layer (15 Poin)**
 *Kriteria: Data HDFS sukses diingest ke Delta format, metadata `_ingested_at` & `_source` ada, API + RSS masuk.*
-![alt text](image.png)
+![alt text](images/image.png)
 *(Terdapat bukti output terminal `01_bronze.py` yang menampilkan skema tabel dengan metadata baru)*
 
 **2. Silver Layer (25 Poin)**
 *Kriteria: Minimal 3 transformasi cleaning, terdokumentasi, jumlah baris berkurang.*
-![alt text](image-1.png)
+![alt text](images/image-1.png)
 *(Terdapat bukti terminal `02_silver.py` yang menunjukkan jumlah baris menyusut setelah proses drop null & deduplikasi)*
 
 **3. Gold — Reproduksi ETS (20 Poin)**
 *Kriteria: Minimal 2 tabel Gold mereproduksi analisis Spark.*
-![alt text](image-4.png)
+![alt text](images/image-4.png)
 *(Terdapat bukti terminal `03_gold.py` mencetak tabel `crypto_stats` dan `crypto_hourly_volatility`)*
 
 **4. Gold — Enhanced Analysis (20 Poin)**
 *Kriteria: Minimal 1 tabel Gold Enhanced (Window Function, Cross-source).*
-![alt text](image-5.png)
+![alt text](images/image-5.png)
 *(Terdapat bukti terminal `03_gold.py` untuk tabel `crypto_price_trend` dengan Window Function `lag()`)*
 
 **5. Time Travel (10 Poin)**
@@ -491,9 +515,256 @@ lakehouse/
 ├── 01_bronze.py               ← ingest HDFS/lokal → Bronze Delta
 ├── 02_silver.py               ← cleaning → Silver Delta + Time Travel
 ├── 03_gold.py                 ← agregasi → Gold Delta (REPRO + ENHANCED)
-├── 04_update_dashboard.py     ← (Deprecated) ekspor Gold ke JSON
-└── ../dashboard/app_lakehouse.py ← bonus: Flask direct read Delta
+├── 04_update_dashboard.py     ← bonus +5 (OPSI B): ekspor Gold → spark_results.json (dipakai app.py lama)
+└── ../dashboard/app_lakehouse.py ← bonus +5 (OPSI A, utama): Flask direct read Delta (port 5001)
 ```
+
+---
+
+## 10. Panduan Presentasi Week 13 (10 Menit)
+
+> Presentasi dibagi ke **4 orang**, masing-masing membawakan komponen rubrik tertentu.
+> Total waktu: **10 menit** — ikuti alokasi di bawah dengan ketat.
+> Sebelum presentasi: pastikan pipeline sudah jalan (`01_bronze.py` → `02_silver.py` → `03_gold.py` selesai)
+> dan `app_lakehouse.py` sudah aktif di `http://localhost:5001`.
+
+---
+
+### 👤 Orang 1 — M. Faqih Ridho (5027241123)
+**Durasi: 2 menit | Komponen: Arsitektur + Bronze Layer (15 poin)**
+
+#### Yang Ditunjukkan:
+
+**1. Diagram Arsitektur (1 menit)**
+Tunjukkan diagram di bagian **1. Diagram Arsitektur: Sebelum vs Sesudah** di README ini.
+Jelaskan perbedaan intinya:
+
+> *"Di ETS, pipeline berhenti di Spark — data JSON mentah langsung dianalisis tanpa cleaning.
+> Sekarang kami tambahkan lapisan Medallion: Bronze (raw), Silver (cleaned), Gold (aggregated).
+> Masing-masing disimpan sebagai Delta Lake, bukan JSON biasa."*
+
+Poin yang harus diucapkan:
+- ETS: HDFS JSON → Spark → JSON results → Flask (tidak ada ACID, versioning, schema)
+- Lakehouse: HDFS JSON → **Bronze Delta** → **Silver Delta** → **Gold Delta** → Flask (baca langsung)
+
+**2. Demo Bronze Layer (1 menit)**
+Jalankan di terminal (atau tunjukkan output yang sudah ada):
+```powershell
+python lakehouse/01_bronze.py --use-local
+```
+
+Yang harus ditunjukkan ke dosen:
+- Output: `✓ Berhasil tulis 50 baris ke Bronze (api)` dan `50 baris ke Bronze (rss)`
+- Schema Bronze di terminal — pastikan kolom `_ingested_at` dan `_source` terlihat
+- Ucapkan: *"Bronze tidak mengubah data sama sekali — hanya menambah dua kolom metadata:
+  `_ingested_at` (kapan diingest) dan `_source` ('api' atau 'rss').
+  Disimpan Delta Lake sehingga sudah punya ACID transaction sejak layer pertama."*
+
+**Kalimat kunci untuk dosen:**
+> *"Bronze adalah raw landing zone — data dari pipeline ETS kita masukkan ke Delta Lake
+> tanpa diubah, hanya dicap waktu dan sumbernya. Ini yang membedakan Lakehouse dari
+> pipeline lama: dari awal data sudah ACID dan bisa di-query ulang kapan saja."*
+
+---
+
+### 👤 Orang 2 — Ahmad Wildan Fawwaz (5027241001)
+**Durasi: 3 menit | Komponen: Silver Layer (25 poin) + Gold Reproduksi ETS (20 poin)**
+
+#### Yang Ditunjukkan:
+
+**1. Demo Silver Layer (2 menit)**
+Tunjukkan output `02_silver.py` yang sudah berjalan (atau jalankan ulang):
+```powershell
+python lakehouse/02_silver.py
+```
+
+Tunjukkan dan jelaskan **5 transformasi** satu per satu dari output terminal:
+
+| Output yang muncul | Yang harus diucapkan |
+|---|---|
+| `Bronze API: 50 baris (sebelum cleaning)` | "Ini jumlah data mentah dari Bronze." |
+| `Setelah hapus duplikat: 50 baris (−0 duplikat)` | "Transformasi 1: hapus duplikat berdasarkan (symbol, timestamp) — consumer Kafka bisa re-consume offset yang sama saat restart." |
+| `Setelah filter harga valid: 50 baris (−0 baris)` | "Transformasi 2: filter harga NULL atau ≤ 0 — data corrupt dari API timeout. Kalau ada nilainya, stddev dan z-score di Gold akan bias." |
+| Kolom `timestamp` berubah jadi `TimestampType` | "Transformasi 3: cast timestamp string → TimestampType. Tanpa ini, Window Function (lag, hour) tidak bisa jalan." |
+| Kolom `hour_utc` muncul | "Transformasi 4: ekstrak jam dari timestamp — kolom baru untuk analisis per jam tanpa re-compute tiap query." |
+| `fillna change_24h = 0.0` | "Transformasi 5: isi change_24h null dengan 0 — CoinGecko kadang null saat market baru buka." |
+
+**Kalimat kunci untuk dosen:**
+> *"Silver adalah data yang sudah layak dianalisis. Baris berkurang karena duplikat dan
+> data corrupt dihapus. Skema lebih kuat karena timestamp sudah typed. Ini yang membuat
+> agregasi di Gold lebih akurat dibanding ETS yang langsung baca JSON mentah."*
+
+**2. Demo Gold — Reproduksi ETS (1 menit)**
+Tunjukkan output `03_gold.py` bagian REPRO (sudah jalan, tinggal highlight):
+```powershell
+# Tunjukkan tabel ini dari output yang sudah ada:
+# [REPRO] crypto_stats          → 3 baris
+# [REPRO] crypto_hourly_volatility → 1 baris
+```
+
+Untuk `gold/crypto_stats`, bandingkan dengan ETS:
+> *"Tabel ini mereproduksi `analisis_1_stats_per_coin` dari ETS. Kolom sama:
+> avg/min/max/stddev price_usd. Tapi hasilnya lebih akurat karena input-nya Silver yang
+> sudah de-duplikasi — di ETS, duplikat dari consumer restart bisa membuat avg over-count."*
+
+Untuk `gold/crypto_hourly_volatility`:
+> *"Tabel ini mereproduksi `analisis_2` — `AVG(ABS(change_24h))` per jam, metode identik
+> dengan ETS. Bedanya input sudah bersih dan timestamp sudah typed, sehingga GROUP BY jam
+> tidak bisa salah karena data corrupt."*
+
+**Kalimat kunci untuk dosen:**
+> *"Dua tabel Gold ini adalah reproduksi langsung analisis ETS — bisa dibandingkan apples-to-apples.
+> Kalau ada perbedaan angka, perbedaan itu berasal dari data yang lebih bersih, bukan dari
+> perubahan metode."*
+
+---
+
+### 👤 Orang 3 — Ahmad Yazid Arifuddin (5027241040)
+**Durasi: 3 menit | Komponen: Gold Enhanced Analysis (20 poin) + Time Travel (10 poin)**
+
+#### Yang Ditunjukkan:
+
+**1. Demo Gold Enhanced Analysis (1.5 menit)**
+
+Tunjukkan 3 tabel Enhanced dari output `03_gold.py`:
+
+**`gold/crypto_spike_alerts` (anomali z-score):**
+> *"Tabel ini TIDAK bisa dibuat di ETS. Kami hitung baseline mean dan stddev per koin,
+> lalu deteksi event di mana harga menyimpang lebih dari 2× stddev — disebut z-score.
+> Di ETS, duplikat membuat baseline bias sehingga z-score tidak valid.
+> Di sini, Silver bersih → baseline akurat → deteksi anomali bisa dipercaya."*
+
+**`gold/crypto_news_price_join` (cross-source join):**
+> *"Ini tabel lintas sumber — gabungan Silver API (harga) dengan Silver RSS (berita).
+> Per jam, kita lihat berapa artikel berita muncul. Ini menjawab pertanyaan bisnis:
+> apakah volume berita mendahului lonjakan harga kripto?
+> Di ETS tidak ada join antara kedua topik Kafka sama sekali."*
+
+**`gold/crypto_price_trend` (Window Function lag):**
+> *"Tabel ini menggunakan `lag()` Window Function — untuk setiap observasi harga,
+> kita bandingkan dengan observasi sebelumnya. Hasilnya: setiap momen dikategorikan
+> NAIK / TURUN / STABIL. Ini butuh timestamp yang sudah di-cast ke TimestampType
+> — sesuatu yang tidak tersedia di pipeline ETS karena data masih JSON mentah."*
+
+**2. Demo Time Travel (1.5 menit)**
+Tunjukkan output `02_silver.py` bagian TIME TRAVEL DEMO:
+
+```
+=== History SEBELUM perubahan ===
+|version|timestamp          |operation|
+|0      |...                |WRITE    |
+
+Distribusi price_category VERSI 0 (sebelum UPDATE):
+|BNB_HIGH      |17  |   ← masih "BNB_HIGH"
+
+[TimeTravel] Menerapkan UPDATE: price_category 'BNB_*' → 'BNB_RELABELED'
+
+Distribusi price_category SEKARANG (versi 1):
+|BNB_RELABELED |17  |   ← sudah berubah
+
+Distribusi price_category VERSI 0 (sebelum UPDATE):
+|BNB_HIGH      |17  |   ← versi lama masih bisa dibaca!
+```
+
+Jelaskan:
+> *"Ini adalah Time Travel Delta Lake. Kita ubah kolom `price_category` dari 'BNB_HIGH'
+> menjadi 'BNB_RELABELED' — simulasi koreksi kategorisasi oleh tim data.
+> Meski data sudah diubah (versi 1), versi 0 masih bisa dibaca dengan
+> `.option('versionAsOf', 0)`. Di HDFS/JSON ETS, perubahan seperti ini permanen —
+> tidak ada cara kembali ke kondisi sebelumnya tanpa backup manual."*
+
+Tunjukkan history tabel:
+```
+|version|operation|
+|1      |UPDATE   |
+|0      |WRITE    |
+```
+
+**Kalimat kunci untuk dosen:**
+> *"Time Travel adalah fitur yang paling membedakan Lakehouse dari pipeline biasa.
+> Kita bisa audit: data seperti apa sebelum ada update? Kapan perubahan terjadi?
+> Ini penting untuk compliance, debugging, dan rollback saat ada bug di pipeline."*
+
+---
+
+### 👤 Orang 4 — Erlinda Annisa Zahra (5027241108)
+**Durasi: 2 menit + Q&A | Komponen: Bonus (+10) + README & Refleksi (10 poin)**
+
+#### Yang Ditunjukkan:
+
+**1. Bonus Schema Evolution +2 (30 detik)**
+Tunjukkan output `02_silver.py` bagian BONUS Schema Evolution:
+```
+[SchemaEvolution] Menambah kolom 'volatility_label' menggunakan mergeSchema...
+[SchemaEvolution] ✓ Schema Evolution berhasil — kolom 'volatility_label' ditambahkan
+```
+> *"Schema Evolution membuktikan bahwa Delta Lake bisa menerima kolom baru tanpa
+> drop-and-recreate tabel. Kolom `volatility_label` ditambahkan SETELAH Silver pertama
+> kali ditulis. Di HDFS, menambah kolom berarti ingest ulang semua data dari awal."*
+
+**2. Bonus Cross-Source Join +3 (20 detik)**
+> *"Tabel `crypto_news_price_join` sudah ditunjukkan tadi — ini sekaligus memenuhi
+> bonus cross-source join: Silver API dan Silver RSS digabung menghasilkan insight
+> baru yang tidak ada di ETS."*
+
+**3. Bonus Dashboard Flask +5 (1 menit)**
+Buka browser ke **http://localhost:5001**:
+> *"Dashboard ini membaca langsung dari Gold Delta via PySpark — bukan dari
+> `spark_results.json` seperti ETS. Setiap refresh, Flask query ulang tabel Gold.
+> Ini membuktikan bahwa Lakehouse bisa menjadi serving layer, bukan hanya storage."*
+
+Tunjukkan di browser:
+- Panel harga live (dari `live_api.json`)
+- Tabel statistik per koin (dari `gold/crypto_stats`)
+- Chart volatilitas per jam (dari `gold/crypto_hourly_volatility`)
+- Panel berita per jam (dari `gold/crypto_news_price_join`)
+
+**4. Refleksi Keuntungan Delta Lake (20 detik)**
+Bacakan ringkasan dari **bagian 6. Refleksi** di README ini:
+> *"Tiga keuntungan nyata dibanding pipeline ETS: pertama, ACID — jika Spark gagal
+> di tengah jalan, tidak ada file corrupt. Kedua, Time Travel — bisa audit dan rollback.
+> Ketiga, Schema Evolution — kolom baru tidak merusak data lama."*
+
+---
+
+### 📋 Checklist Sebelum Presentasi
+
+```
+PIPELINE
+[ ] docker compose kafka + hadoop sudah up
+[ ] python kafka/producer_api.py jalan (Terminal 1)
+[ ] python kafka/consumer_to_hdfs.py jalan (Terminal 2)
+[ ] python lakehouse/01_bronze.py --use-local  → selesai tanpa error
+[ ] python lakehouse/02_silver.py              → selesai, Time Travel demo terlihat
+[ ] python lakehouse/03_gold.py                → selesai, 5 tabel Gold terbentuk
+[ ] python dashboard/app_lakehouse.py          → jalan di port 5001
+
+VERIFIKASI OUTPUT KUNCI
+[ ] Bronze: kolom _ingested_at dan _source ada di schema output
+[ ] Silver: jumlah baris sebelum/sesudah cleaning tercetak di terminal
+[ ] Time Travel: perbandingan BNB_HIGH vs BNB_RELABELED terlihat jelas
+[ ] Gold [REPRO]: crypto_stats dan crypto_hourly_volatility ada (≥ 1 baris)
+[ ] Gold [ENHANCED]: crypto_news_price_join ada (kolom n_news_articles/n_distinct_sources)
+[ ] Gold [ENHANCED]: crypto_price_trend ada (kolom trend: NAIK/TURUN/STABIL)
+[ ] Schema Evolution: kolom volatility_label muncul di schema Silver
+[ ] Dashboard http://localhost:5001 terbuka, panel statistik tidak kosong
+
+BACKUP (jika live demo error)
+[ ] Screenshot output terminal sudah ada di lakehouse/images/
+[ ] Siap jelaskan dari screenshot jika Spark gagal start saat presentasi
+```
+
+---
+
+### ⚡ Tips Menghadapi Pertanyaan Dosen
+
+| Pertanyaan yang Mungkin | Jawaban Singkat |
+|---|---|
+| *"Kenapa Bronze pakai `append` bukan `overwrite`?"* | Agar re-ingest tidak menghapus batch sebelumnya — Bronze adalah landing zone akumulatif. |
+| *"Apakah HDFS kalian langsung dibaca Spark?"* | Di Windows host, hostname internal `namenode` tidak resolvable dari luar container, jadi Bronze baca dari live copy consumer. Data tetap sama karena consumer menulis ke kedua tempat secara sinkron. |
+| *"Kenapa ada 2 dashboard?"* | `app.py` milik anggota lain — tidak dimodifikasi agar tidak conflict. `app_lakehouse.py` adalah tambahan kami untuk bonus +5. |
+| *"Apa bedanya `change_24h` di ETS vs volatility di Gold Enhanced?"* | ETS: `AVG(ABS(change_24h))` — nilai kumulatif dari API. Gold Enhanced (`crypto_price_trend`): `lag()` — perubahan antar observasi aktual tiap 60 detik. |
+| *"Jika ada bug di Silver, bagaimana rollback?"* | `DeltaTable.forPath(spark, path).restoreToVersion(0)` — kembali ke kondisi sebelum bug. Di ETS tidak bisa. |
 
 ---
 

@@ -42,6 +42,28 @@ from delta import configure_spark_with_delta_pip
 
 
 # ---------------------------------------------------------------------------
+# Bootstrap lingkungan Windows (dipakai semua script lakehouse)
+#   1. Pastikan HADOOP_HOME\bin ada di PATH agar JVM bisa load hadoop.dll
+#      (tanpa ini: UnsatisfiedLinkError: NativeIO$Windows.access0)
+#   2. Paksa stdout/stderr UTF-8 agar karakter ✓/─ tidak memicu
+#      UnicodeEncodeError di console cp1252
+# ---------------------------------------------------------------------------
+def _bootstrap_windows_env() -> None:
+    if os.name == "nt":
+        hadoop_bin = os.path.join(os.environ.get("HADOOP_HOME", r"C:\hadoop"), "bin")
+        if os.path.isdir(hadoop_bin) and hadoop_bin.lower() not in os.environ.get("PATH", "").lower():
+            os.environ["PATH"] = hadoop_bin + os.pathsep + os.environ.get("PATH", "")
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+
+
+_bootstrap_windows_env()
+
+
+# ---------------------------------------------------------------------------
 # Konfigurasi path
 # ---------------------------------------------------------------------------
 HDFS_NAMENODE   = "hdfs://namenode:8020"
@@ -138,7 +160,8 @@ def _prepare_local_source(topic: str, custom_path: str | None, tmpdir: Path) -> 
     """
     if custom_path and os.path.exists(custom_path):
         print(f"[Bronze] Menggunakan path lokal eksplisit: {custom_path}")
-        return f"file://{Path(custom_path).absolute()}"
+        # .as_uri() menghasilkan URI yang valid lintas-OS (Windows: file:///C:/...)
+        return Path(custom_path).absolute().as_uri()
 
     # Coba ambil dari live copy consumer
     live_file_map = {
@@ -159,7 +182,7 @@ def _prepare_local_source(topic: str, custom_path: str | None, tmpdir: Path) -> 
                     encoding="utf-8"
                 )
                 print(f"[Bronze] Menggunakan live copy consumer: {live_file} ({len(records)} records)")
-                return f"file://{out_dir.absolute()}"
+                return out_dir.absolute().as_uri()
         except Exception as e:
             print(f"[Bronze] Gagal baca live file {live_file}: {e}")
 
@@ -171,7 +194,7 @@ def _prepare_local_source(topic: str, custom_path: str | None, tmpdir: Path) -> 
     out_file = out_dir / "dummy.json"
     out_file.write_text(json.dumps(dummy, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[Bronze] HDFS tidak tersedia — menggunakan dummy data ({len(dummy)} records) untuk topic={topic}")
-    return f"file://{out_dir.absolute()}"
+    return out_dir.absolute().as_uri()
 
 
 # ---------------------------------------------------------------------------

@@ -22,18 +22,21 @@ delta-spark>=3.1.0
 
 ### Java
 
-PySpark membutuhkan Java 8 atau 11. Cek dengan:
+PySpark 3.5 membutuhkan Java 8/11/17. Proyek ini memakai **Java 17** (Temurin)
+agar konsisten dengan pipeline ETS (lihat README utama). Cek dengan:
 ```bash
-java -version
+java -version   # harus 17.x
 ```
 
-Jika belum ada, install OpenJDK:
+Jika belum ada, install OpenJDK 17:
 ```bash
 # Ubuntu/Debian
-sudo apt-get install openjdk-11-jdk
+sudo apt-get install openjdk-17-jdk
 
 # macOS
-brew install openjdk@11
+brew install openjdk@17
+
+# Windows: Eclipse Adoptium/Temurin 17, lalu set JAVA_HOME (lihat README utama)
 ```
 
 ---
@@ -90,38 +93,38 @@ Output (semua Delta tables di `./lakehouse_data/gold/`):
 
 ---
 
-### Bonus: Dashboard dari Gold (+5)
+### Bonus: Dashboard dari Gold (+5) — pilih salah satu opsi
 
+**OPSI A (utama)** — Flask membaca Gold Delta secara langsung (port 5001):
+```bash
+python dashboard/app_lakehouse.py
+```
+Buka `http://localhost:5001`.
+
+**OPSI B (alternatif)** — ekspor Gold ke `spark_results.json` lalu pakai `app.py` lama:
 ```bash
 python lakehouse/04_update_dashboard.py
 python dashboard/app.py
 ```
-
-Buka `http://localhost:5000` — dashboard akan membaca dari Gold Delta.
+Buka `http://localhost:5000` — dashboard `app.py` kini membaca data yang berasal dari Gold Delta.
 
 ---
 
-## Menjalankan di Dalam Container Docker
+## Catatan: Spark dijalankan di Host (bukan di Container)
 
-Jika Anda menggunakan container Spark dari `docker-compose-hadoop.yml`:
+Pada setup kami, ketiga script lakehouse dijalankan langsung dari **host**
+(venv Python + PySpark), **bukan** dari dalam container. `docker-compose-hadoop.yml`
+**tidak menyediakan container Spark** (`spark-master`), hanya namenode/datanode/YARN.
 
-```bash
-# Masuk ke container spark
-docker exec -it spark-master bash
+Konsekuensinya, hostname internal `namenode` tidak bisa di-resolve dari host,
+sehingga `01_bronze.py` otomatis fallback ke live copy consumer
+(`dashboard/data/live_*.json`). Ini sudah didokumentasikan di `README_lakehouse.md`
+(Catatan kejujuran sumber data Bronze) dan diperbolehkan oleh FAQ tugas.
 
-# Jalankan dari dalam container
-cd /workspace
-python lakehouse/01_bronze.py
-python lakehouse/02_silver.py
-python lakehouse/03_gold.py
-```
-
-Catatan: path `./lakehouse_data/` akan ada di dalam container.
-Mount volume jika ingin data persisten di host:
-```yaml
-volumes:
-  - ./lakehouse_data:/workspace/lakehouse_data
-```
+Output Delta `./lakehouse_data/` akan berada di folder repo pada host.
+Jika ingin benar-benar membaca HDFS langsung dari Spark, jalankan Spark di dalam
+container yang satu Docker network dengan namenode, atau pakai WebHDFS (port 9870)
+seperti pada `spark/analysis.py`.
 
 ---
 
@@ -150,7 +153,9 @@ lakehouse_data/
 | Error | Solusi |
 |-------|--------|
 | `delta-spark not found` | `pip install delta-spark==3.1.0` |
-| `Java not found` | Install OpenJDK 11, set `JAVA_HOME` |
+| `Java not found` | Install OpenJDK 17, set `JAVA_HOME` |
+| `No module named 'distutils'` (Python 3.12) | `pip install setuptools` |
+| `No module named 'kafka.vendor.six.moves'` | Ganti ke fork: `pip uninstall kafka-python -y && pip install kafka-python-ng` |
 | `HDFS connection refused` | Gunakan `--use-local` flag |
 | `Bronze not found` | Jalankan `01_bronze.py` dulu |
 | `Silver not found` | Jalankan `02_silver.py` dulu |
@@ -166,5 +171,5 @@ lakehouse_data/
 | PySpark | 3.5.x |
 | delta-spark | 3.1.0 |
 | delta-spark package | `io.delta:delta-spark_2.12:3.1.0` |
-| Python | 3.9+ |
-| Java | 8 atau 11 |
+| Python | 3.11 / 3.12 (hindari 3.14) |
+| Java | 17 (Temurin) |
