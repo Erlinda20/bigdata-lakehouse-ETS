@@ -39,11 +39,13 @@ Sistem end-to-end pipeline Big Data yang menjawab pertanyaan bisnis:
 
 ## 🏗️ Arsitektur Sistem
 
+### Pipeline ETS (Streaming)
+
 ```
- ┌───────────────────┐        ┌──────────────────┐
- │ CoinGecko API     │        │ CoinDesk / CT RSS│
- │ (harga BTC/ETH/BNB│        │ (berita kripto)  │
- └────────┬──────────┘        └────────┬─────────┘
+ ┌───────────────────┐        ┌──────────────────────────────────┐
+ │ CoinGecko API     │        │ CoinDesk / CoinTelegraph /        │
+ │ (harga BTC/ETH/BNB│        │ Decrypt / Bitcoin Magazine (RSS)  │
+ └────────┬──────────┘        └────────┬─────────────────────────┘
           │ poll 60s                   │ poll 5m + dedup
           ▼                            ▼
  ┌──────────────────┐        ┌───────────────────┐
@@ -60,18 +62,57 @@ Sistem end-to-end pipeline Big Data yang menjawab pertanyaan bisnis:
      ╔═══════════════════════════════════════════╗
      ║     HADOOP HDFS  (namenode:9000)           ║
      ║  /data/crypto/api/    /data/crypto/rss/    ║
-     ║  /data/crypto/hasil/  (diisi Spark)        ║
      ╚═════════════════════╤══════════════════════╝
                            ▼
                   ┌────────────────┐
                   │  Apache Spark  │  3 analisis + MLlib
                   │  analysis.py   │
                   └────────┬───────┘
-                           │ hasil ke HDFS + spark_results.json
+                           │ spark_results.json
                            ▼
                  ┌─────────────────┐
                  │ Flask Dashboard │  localhost:5000
                  │  + Chart.js     │  auto-refresh 30s
+                 └─────────────────┘
+```
+
+### Pipeline Lakehouse (Tugas Lanjutan — Medallion Architecture)
+
+```
+     HADOOP HDFS  /data/crypto/api/  +  /data/crypto/rss/
+                           │
+                           ▼
+          ┌────────────────────────────────┐
+          │  01_bronze.py                  │
+          │  BRONZE Delta Lake             │
+          │  /data/crypto/bronze/          │  ← HDFS
+          │  + lakehouse_data/bronze/      │  ← Lokal
+          │  (raw + _ingested_at + _source)│
+          └────────────────┬───────────────┘
+                           │
+                           ▼
+          ┌────────────────────────────────┐
+          │  02_silver.py                  │
+          │  SILVER Delta Lake             │
+          │  /data/crypto/silver/          │  ← HDFS
+          │  + lakehouse_data/silver/      │  ← Lokal
+          │  (cleaned, dedup, typed)       │
+          │  + Time Travel + Schema Evo    │
+          └────────────────┬───────────────┘
+                           │
+                           ▼
+          ┌────────────────────────────────┐
+          │  03_gold.py                    │
+          │  GOLD Delta Lake               │
+          │  /data/crypto/gold/            │  ← HDFS
+          │  + lakehouse_data/gold/        │  ← Lokal
+          │  (aggregated, enhanced)        │
+          └────────────────┬───────────────┘
+                           │
+                           ▼
+                 ┌─────────────────┐
+                 │ Flask Dashboard │  localhost:5001
+                 │ app_lakehouse.py│  baca langsung Gold Delta
                  └─────────────────┘
 ```
 
@@ -92,23 +133,51 @@ ETS/
 ├── hadoop.env                     ← env var untuk Hadoop
 │
 ├── kafka/
-│   ├── producer_api.py            ← CoinGecko poller
-│   ├── producer_rss.py            ← RSS poller + dedup
+│   ├── producer_api.py            ← CoinGecko poller (60s)
+│   ├── producer_rss.py            ← RSS poller 4 sumber + dedup (5m)
 │   └── consumer_to_hdfs.py        ← Kafka → HDFS (lib hdfs Python)
 │
 ├── spark/
 │   ├── analysis.ipynb             ← notebook demo (3 analisis + MLlib)
-│   └── analysis.py                ← runnable script ekuivalen
+│   └── analysis.py                ← runnable script (loop 60s, real-time)
 │
 ├── dashboard/
-│   ├── app.py                     ← Flask server (port 5000)
+│   ├── app.py                     ← Flask server ETS (port 5000)
+│   ├── app_lakehouse.py           ← Flask server Lakehouse (port 5001) ← BARU
 │   ├── templates/index.html
 │   ├── static/style.css
 │   ├── static/app.js              ← fetch /api/data + Chart.js
 │   └── data/                      ← .gitignored (live buffer + spark_results)
 │
+├── lakehouse/                     ← BARU — Tugas Lanjutan Lakehouse
+│   ├── README_lakehouse.md        ← dokumentasi lakehouse lengkap
+│   ├── 00_setup.md                ← panduan instalasi & menjalankan
+│   ├── 01_bronze.py               ← ingest → Bronze Delta (lokal + HDFS)
+│   ├── 02_silver.py               ← cleaning → Silver Delta + Time Travel
+│   ├── 03_gold.py                 ← agregasi → Gold Delta (lokal + HDFS)
+│   └── 04_update_dashboard.py     ← ekspor Gold → spark_results.json
+│
 └── docs/
     └── screenshots/               ← (bukti demo)
+```
+
+**Struktur HDFS setelah lakehouse berjalan:**
+```
+/data/crypto/
+├── api/       ← JSON mentah dari producer (ETS)
+├── rss/       ← JSON mentah dari producer (ETS)
+├── bronze/    ← Delta Lake Bronze (Lakehouse)
+│   ├── crypto_api/
+│   └── crypto_rss/
+├── silver/    ← Delta Lake Silver (Lakehouse)
+│   ├── crypto_api/
+│   └── crypto_rss/
+└── gold/      ← Delta Lake Gold (Lakehouse)
+    ├── crypto_stats/
+    ├── crypto_hourly_volatility/
+    ├── crypto_spike_alerts/
+    ├── crypto_news_price_join/
+    └── crypto_price_trend/
 ```
 
 ---
