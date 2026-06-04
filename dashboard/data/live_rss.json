@@ -1,0 +1,802 @@
+[
+  {
+    "source": "decrypt",
+    "title": "Anthropic Expands Access to Claude Mythos After AI Giant Files for IPO",
+    "link": "https://decrypt.co/369725/anthropic-expands-access-claude-mythos-ai-giant-files-ipo",
+    "summary": "Just a day after the nearly $1 trillion AI giant revealed IPO plans, Anthropic is letting more firms access its powerful Claude Mythos model.",
+    "published": "Tue, 02 Jun 2026 15:29:05 +0000",
+    "author": "Jason Nelson",
+    "timestamp": "2026-06-03T17:23:12.362550+00:00",
+    "url_hash": "921eab22",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 53,
+      "key": "921eab22"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Andrew Yang's Noble Acquires Crypto-Fueled Helium Mobile Service",
+    "link": "https://decrypt.co/369716/andrew-yang-noble-acquires-crypto-fueled-helium-mobile-service",
+    "summary": "Crypto-powered cell service Helium Mobile has been acquired by Andrew Yang's Noble, which will also utilize the underlying Helium network.",
+    "published": "Tue, 02 Jun 2026 14:24:57 +0000",
+    "author": "Logan Hitchcock",
+    "timestamp": "2026-06-03T17:23:12.414529+00:00",
+    "url_hash": "36c5a52a",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 54,
+      "key": "36c5a52a"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Mt. Gox Moves $739M in Bitcoin as Repayment Deadline Looms",
+    "link": "https://decrypt.co/369714/mt-gox-moves-739m-in-bitcoin-as-repayment-deadline-looms",
+    "summary": "The defunct exchange still has about 35,000 BTC left to distribute, though the latest transfer does not show a sale.",
+    "published": "Tue, 02 Jun 2026 13:25:53 +0000",
+    "author": "Vince Dioquino",
+    "timestamp": "2026-06-03T17:23:12.466096+00:00",
+    "url_hash": "0274b264",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 55,
+      "key": "0274b264"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "NEAR, Worldcoin Post Double-Digit Gains as Market Sees $714M in Liquidations",
+    "link": "https://decrypt.co/369708/near-worldcoin-post-double-digit-gains-as-market-sees-714m-in-liquidations",
+    "summary": "While Bitcoin dipped below $70,000 to trigger a massive liquidation cascade, select altcoins surged on individual ecosystem catalysts.",
+    "published": "Tue, 02 Jun 2026 12:52:52 +0000",
+    "author": "Akash Girimath",
+    "timestamp": "2026-06-03T17:23:12.517555+00:00",
+    "url_hash": "52a5a534",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 56,
+      "key": "52a5a534"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Morning Minute: Saylor Sells Bitcoin for First Time Since 2022",
+    "link": "https://decrypt.co/369709/morning-minute-saylor-sells-bitcoin-for-first-time-since-2022",
+    "summary": "Bitcoin fell below $70K on the back of the sales, and a major Polymarket dispute is brewing over whether Strategy indeed sold in May or not.",
+    "published": "Tue, 02 Jun 2026 12:14:51 +0000",
+    "author": "Tyler Warner",
+    "timestamp": "2026-06-03T17:23:12.569618+00:00",
+    "url_hash": "7807483d",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 57,
+      "key": "7807483d"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Nvidia Releases Its Best Open AI Model Yet—But Still Lags Behind China",
+    "link": "https://decrypt.co/369689/nvidia-open-ai-model-nemotron-3-ultra",
+    "summary": "Nvidia's Nemotron 3 Ultra tops every American open-weight AI system by a wide margin—but still trails the Chinese-led frontier.",
+    "published": "Mon, 01 Jun 2026 22:46:04 +0000",
+    "author": "Jose Antonio Lanz",
+    "timestamp": "2026-06-03T17:23:12.623859+00:00",
+    "url_hash": "e4d34e23",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 58,
+      "key": "e4d34e23"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "DuckDuckGo Launched Duck AI. Now Their Hit Product is 'No AI'",
+    "link": "https://decrypt.co/369688/duckduckgo-no-ai-google",
+    "summary": "As Google buries its search results under AI-generated answers, DuckDuckGo believes a growing number of users just want the old internet back.",
+    "published": "Mon, 01 Jun 2026 22:16:04 +0000",
+    "author": "Jose Antonio Lanz",
+    "timestamp": "2026-06-03T17:23:12.676447+00:00",
+    "url_hash": "b45fba94",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 59,
+      "key": "b45fba94"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "TON Price Pumps After Telegram CEO Says Token Will Be Rebranded to Gram",
+    "link": "https://decrypt.co/369660/ton-price-pumps-telegram-ceo-token-rebranded-gram",
+    "summary": "Telegram is taking the reins of The Open Network, years after abandoning the project—and it plans to adopt Toncoin's originally planned name.",
+    "published": "Mon, 01 Jun 2026 21:32:23 +0000",
+    "author": "Andrew Hayward",
+    "timestamp": "2026-06-03T17:23:12.729844+00:00",
+    "url_hash": "ff6fa584",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 60,
+      "key": "ff6fa584"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Elon Musk's SpaceX Warns $1.75 Billion IPO Investors of Potential Future Share Dilution",
+    "link": "https://decrypt.co/369670/elon-musks-spacex-warns-ipo-investors-potential-future-share-dilution",
+    "summary": "SpaceX's amended IPO filing signals the company may issue substantial new shares in future transactions as Elon Musk expands its ambitions.",
+    "published": "Mon, 01 Jun 2026 21:11:23 +0000",
+    "author": "Jason Nelson",
+    "timestamp": "2026-06-03T17:23:12.781968+00:00",
+    "url_hash": "49b1e8cb",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 61,
+      "key": "49b1e8cb"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Trump’s Business Partner Teases Future Meme Coin Plans: 'We’re The Biggest Brand on Earth'",
+    "link": "https://decrypt.co/369671/trump-business-partner-teases-future-meme-coin-plans",
+    "summary": "Bill Zanker, a longtime Trump associate, will take the top 19 holders of the president’s meme coin to the World Cup Finals next month—and has plans for ongoing exclusive events.",
+    "published": "Mon, 01 Jun 2026 21:02:42 +0000",
+    "author": "Sander Lutz",
+    "timestamp": "2026-06-03T17:23:12.836938+00:00",
+    "url_hash": "24303918",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 62,
+      "key": "24303918"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Strategy's Bitcoin Sale Timing Throws $50 Million Polymarket Bet Into Dispute",
+    "link": "https://decrypt.co/369664/strategy-bitcoin-sale-throws-50-million-polymarket-bet-dispute",
+    "summary": "Polymarket users are waiting for a resolution on whether Strategy's Bitcoin sale took place before the end of May—with over $50 million bet so far.",
+    "published": "Mon, 01 Jun 2026 19:58:54 +0000",
+    "author": "Logan Hitchcock",
+    "timestamp": "2026-06-03T17:23:12.889308+00:00",
+    "url_hash": "1745ecd4",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 63,
+      "key": "1745ecd4"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "Kalshi Goes Live With America’s First Regulated Bitcoin Perpetual Futures",
+    "link": "https://bitcoinmagazine.com/news/kalshi-goes-live-with-americas-first",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/Kalshi-Goes-Live-With-Americas-First-Regulated-Bitcoin-Perpetual-Futures.jpg\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/news/kalshi-goes-live-with-americas-first\" rel=\"nofollow\">Kalshi Goes Live With America&#8217;s First Regulated Bitcoin Perpetual Futures</a></p>\n<p>Kalshi announced on X that bitcoin perpetual futures are now live on its platform, offering U.S. investors rare access to regulated perps domestically.</p>\n<p>This post <a href=\"https://bitcoinmagazine.com/news/kalshi-goes-live-with-americas-first\" rel=\"nofollow\">Kalshi Goes Live With America&#8217;s First Regulated Bitcoin Perpetual Futures</a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/micahzimmerman\" rel=\"nofollow\">Micah Zimmerman</a>.</p>",
+    "published": "Wed, 03 Jun 2026 16:35:58 +0000",
+    "author": "Micah Zimmerman",
+    "timestamp": "2026-06-03T17:23:13.336016+00:00",
+    "url_hash": "953a956d",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 64,
+      "key": "953a956d"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "Tether-Backed Adecoagro to Launch Sugarcane-Powered Bitcoin Mining in Brazil",
+    "link": "https://bitcoinmagazine.com/news/tether-backed-adecoagro-bitcoin-mining",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/Tether-Backed-Adecoagro-to-Launch-Sugarcane-Powered-Bitcoin-Mining-in-Brazil.jpg\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/news/tether-backed-adecoagro-bitcoin-mining\" rel=\"nofollow\">Tether-Backed Adecoagro to Launch Sugarcane-Powered Bitcoin Mining in Brazil</a></p>\n<p>Adecoagro is set to begin Bitcoin mining operations in Brazil using electricity generated from sugarcane waste, with a target launch date of July 1.</p>\n<p>This post <a href=\"https://bitcoinmagazine.com/news/tether-backed-adecoagro-bitcoin-mining\" rel=\"nofollow\">Tether-Backed Adecoagro to Launch Sugarcane-Powered Bitcoin Mining in Brazil</a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/micahzimmerman\" rel=\"nofollow\">Micah Zimmerman</a>.</p>",
+    "published": "Wed, 03 Jun 2026 16:29:47 +0000",
+    "author": "Micah Zimmerman",
+    "timestamp": "2026-06-03T17:23:13.389171+00:00",
+    "url_hash": "b758fd49",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 65,
+      "key": "b758fd49"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "Lava Card Launches Secured Visa Credit Card That Pays Bitcoin Rewards on Every Purchase",
+    "link": "https://bitcoinmagazine.com/news/lava-card-launches-visa-credit-card",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/Introducing-Lava-Card-1-scaled.png\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/news/lava-card-launches-visa-credit-card\" rel=\"nofollow\">Lava Card Launches Secured Visa Credit Card That Pays Bitcoin Rewards on Every Purchase</a></p>\n<p>Lava has launched a secured Visa credit card that lets users fund spending with cash or stablecoins while earning Bitcoin rewards on every purchase. </p>\n<p>This post <a href=\"https://bitcoinmagazine.com/news/lava-card-launches-visa-credit-card\" rel=\"nofollow\">Lava Card Launches Secured Visa Credit Card That Pays Bitcoin Rewards on Every Purchase</a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/micahzimmerman\" rel=\"nofollow\">Micah Zimmerman</a>.</p>",
+    "published": "Wed, 03 Jun 2026 15:18:31 +0000",
+    "author": "Micah Zimmerman",
+    "timestamp": "2026-06-03T17:23:13.441436+00:00",
+    "url_hash": "841a6fe5",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 66,
+      "key": "841a6fe5"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "Charles Schwab Launches 24/7 Bitcoin Futures Trading on thinkorswim",
+    "link": "https://bitcoinmagazine.com/news/charles-schwab-launches-24-7-bitcoin-futures-trading-on-thinkorswim",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/Charles-Schwab-Launches-247-Bitcoin-Futures-Trading-on-thinkorswim.jpg\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/news/charles-schwab-launches-24-7-bitcoin-futures-trading-on-thinkorswim\" rel=\"nofollow\">Charles Schwab Launches 24/7 Bitcoin Futures Trading on thinkorswim</a></p>\n<p>Charles Schwab launched near-24/7 Bitcoin futures trading on thinkorswim, marking its first round-the-clock product as it deepens crypto market access.</p>\n<p>This post <a href=\"https://bitcoinmagazine.com/news/charles-schwab-launches-24-7-bitcoin-futures-trading-on-thinkorswim\" rel=\"nofollow\">Charles Schwab Launches 24/7 Bitcoin Futures Trading on thinkorswim</a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/micahzimmerman\" rel=\"nofollow\">Micah Zimmerman</a>.</p>",
+    "published": "Wed, 03 Jun 2026 14:51:16 +0000",
+    "author": "Micah Zimmerman",
+    "timestamp": "2026-06-03T17:23:13.494188+00:00",
+    "url_hash": "3fd3bd2e",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 67,
+      "key": "3fd3bd2e"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "SEC Highlights Crypto in Its Strategic Plan for Fiscal Years 2026–2030",
+    "link": "https://bitcoinmagazine.com/news/sec-highlights-crypto-in-strategic-plan",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/SEC-Highlights-Crypto-in-Its-Strategic-Plan-for-Fiscal-Years-2026–2030.jpg\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/news/sec-highlights-crypto-in-strategic-plan\" rel=\"nofollow\">SEC Highlights Crypto in Its Strategic Plan for Fiscal Years 2026–2030</a></p>\n<p>The U.S. Securities and Exchange Commission’s 2026–2030 draft plan under Paul S. Atkins prioritizes clearer crypto regulation, reduced enforcement overreach, and modernization of agency systems to support innovation while protecting investors.</p>\n<p>This post <a href=\"https://bitcoinmagazine.com/news/sec-highlights-crypto-in-strategic-plan\" rel=\"nofollow\">SEC Highlights Crypto in Its Strategic Plan for Fiscal Years 2026–2030</a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/micahzimmerman\" rel=\"nofollow\">Micah Zimmerman</a>.</p>",
+    "published": "Wed, 03 Jun 2026 13:45:44 +0000",
+    "author": "Micah Zimmerman",
+    "timestamp": "2026-06-03T17:23:13.547580+00:00",
+    "url_hash": "8bba3b42",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 68,
+      "key": "8bba3b42"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "Democrats Sanders and Warren Push Labor Department to Abandon Bitcoin 401(k) Rule",
+    "link": "https://bitcoinmagazine.com/news/sanders-and-warren-push-bitcoin-401k-rule",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/Pics-48.jpg\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/news/sanders-and-warren-push-bitcoin-401k-rule\" rel=\"nofollow\">Democrats Sanders and Warren Push Labor Department to Abandon Bitcoin 401(k) Rule</a></p>\n<p>Bernie Sanders and Elizabeth Warren are urging the U.S. Department of Labor under Donald Trump to withdraw a proposed rule allowing Bitcoin and other cryptocurrencies in retirement accounts.</p>\n<p>This post <a href=\"https://bitcoinmagazine.com/news/sanders-and-warren-push-bitcoin-401k-rule\" rel=\"nofollow\">Democrats Sanders and Warren Push Labor Department to Abandon Bitcoin 401(k) Rule</a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/micahzimmerman\" rel=\"nofollow\">Micah Zimmerman</a>.</p>",
+    "published": "Tue, 02 Jun 2026 21:12:32 +0000",
+    "author": "Micah Zimmerman",
+    "timestamp": "2026-06-03T17:23:13.602047+00:00",
+    "url_hash": "3115b984",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 69,
+      "key": "3115b984"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "Bitcoin Stocks, Led By Strategy (MSTR), Take a Beating as BTC Price Sells Off",
+    "link": "https://bitcoinmagazine.com/news/bitcoin-stocks-take-a-beating",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/Bitcoin-Stocks-Led-By-Strategy-MSTR-Take-a-Beating-as-BTC-Price-Sells-Off-.jpg\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/news/bitcoin-stocks-take-a-beating\" rel=\"nofollow\">Bitcoin Stocks, Led By Strategy (MSTR), Take a Beating as BTC Price Sells Off </a></p>\n<p>Bitcoin’s drop into the mid-$67,000s — driven by ETF outflows, Mt. Gox movements, geopolitical tension, and Strategy’s first BTC sale in years—triggered an outsized selloff in crypto-linked stocks.</p>\n<p>This post <a href=\"https://bitcoinmagazine.com/news/bitcoin-stocks-take-a-beating\" rel=\"nofollow\">Bitcoin Stocks, Led By Strategy (MSTR), Take a Beating as BTC Price Sells Off </a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/micahzimmerman\" rel=\"nofollow\">Micah Zimmerman</a>.</p>",
+    "published": "Tue, 02 Jun 2026 20:41:47 +0000",
+    "author": "Micah Zimmerman",
+    "timestamp": "2026-06-03T17:23:13.654101+00:00",
+    "url_hash": "a175864f",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 70,
+      "key": "a175864f"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "U.S. Treasury Sanctions Iran’s Largest Crypto Exchange in Sweeping Economic Warfare Push",
+    "link": "https://bitcoinmagazine.com/news/u-s-treasury-sanctions-irans-crypto",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/U.S.-Treasury-Sanctions-Irans-Largest-Crypto-Exchange-in-Sweeping-Economic-Warfare-Push.jpg\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/news/u-s-treasury-sanctions-irans-crypto\" rel=\"nofollow\">U.S. Treasury Sanctions Iran&#8217;s Largest Crypto Exchange in Sweeping Economic Warfare Push</a></p>\n<p>The U.S. Treasury designated Nobitex and three other Iranian crypto platforms—along with key executives—under counterterrorism and financial-sector authorities, intensifying U.S. efforts to disrupt Iran’s digital asset network and sanction evasion activities.</p>\n<p>This post <a href=\"https://bitcoinmagazine.com/news/u-s-treasury-sanctions-irans-crypto\" rel=\"nofollow\">U.S. Treasury Sanctions Iran&#8217;s Largest Crypto Exchange in Sweeping Economic Warfare Push</a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/micahzimmerman\" rel=\"nofollow\">Micah Zimmerman</a>.</p>",
+    "published": "Tue, 02 Jun 2026 20:35:41 +0000",
+    "author": "Micah Zimmerman",
+    "timestamp": "2026-06-03T17:23:13.706004+00:00",
+    "url_hash": "d00eedce",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 71,
+      "key": "d00eedce"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "A Little Story About Inflation – An Excerpt from Bitcoin: The Honest Money",
+    "link": "https://bitcoinmagazine.com/bitcoin-books/a-little-story-about-inflation-an-excerpt-from-bitcoin-the-honest-money",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/ChatGPT-Image-Jun-2-2026-01_01_22-PM.png\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/bitcoin-books/a-little-story-about-inflation-an-excerpt-from-bitcoin-the-honest-money\" rel=\"nofollow\">A Little Story About Inflation &#8211; An Excerpt from Bitcoin: The Honest Money</a></p>\n<p>An excerpt from Bitcoin: The Honest Money uses the rising cost of ice cream to explain how inflation devalues money, wages, savings, and time.</p>\n<p>This post <a href=\"https://bitcoinmagazine.com/bitcoin-books/a-little-story-about-inflation-an-excerpt-from-bitcoin-the-honest-money\" rel=\"nofollow\">A Little Story About Inflation &#8211; An Excerpt from Bitcoin: The Honest Money</a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/alex-v-frankenberg\" rel=\"nofollow\">Alex v. Frankenberg</a>.</p>",
+    "published": "Tue, 02 Jun 2026 18:14:53 +0000",
+    "author": "Alex v. Frankenberg",
+    "timestamp": "2026-06-03T17:23:13.757503+00:00",
+    "url_hash": "b1bbbff7",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 72,
+      "key": "b1bbbff7"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "Charles Schwab Sets Mid-2027 Target for Advisor Bitcoin and Crypto Spot Trading",
+    "link": "https://bitcoinmagazine.com/news/charles-schwab-sets-mid-2027-target",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/Pics-47.jpg\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/news/charles-schwab-sets-mid-2027-target\" rel=\"nofollow\">Charles Schwab Sets Mid-2027 Target for Advisor Bitcoin and Crypto Spot Trading </a></p>\n<p>Charles Schwab plans to launch spot crypto trading, custody, and transfers for registered investment advisors by mid-2027.</p>\n<p>This post <a href=\"https://bitcoinmagazine.com/news/charles-schwab-sets-mid-2027-target\" rel=\"nofollow\">Charles Schwab Sets Mid-2027 Target for Advisor Bitcoin and Crypto Spot Trading </a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/micahzimmerman\" rel=\"nofollow\">Micah Zimmerman</a>.</p>",
+    "published": "Tue, 02 Jun 2026 17:36:10 +0000",
+    "author": "Micah Zimmerman",
+    "timestamp": "2026-06-03T17:23:13.809605+00:00",
+    "url_hash": "5bd2e2fa",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 73,
+      "key": "5bd2e2fa"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Mastercard Expands Stablecoin Settlement via Circle's USDC, Ripple's RLUSD and Beyond",
+    "link": "https://decrypt.co/369908/mastercard-expands-stablecoin-settlement-circle-usdc-ripple-rlusd",
+    "summary": "Mastercard said it's deepening its commitment to the \"always-on\" economy, buffing out its stablecoin settlement capabilities.",
+    "published": "Wed, 03 Jun 2026 17:23:31 +0000",
+    "author": "Logan Hitchcock",
+    "timestamp": "2026-06-03T17:28:09.500698+00:00",
+    "url_hash": "50dc31e2",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 74,
+      "key": "50dc31e2"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Trump sues JPMorgan for $5B! Ledger prepares for $4B IPO! “Crypto Adoption is no longer reversible” says PWC!",
+    "link": "https://decrypt.co/videos/interviews/VpBdSuOE/trump-sues-jpmorgan-for-5b-ledger-prepares-for-4b-ipo-crypto-adoption-is-no-longer-reversible-says-pwc",
+    "summary": "Crypto majors are red while Gold nears $5,000 and Silver closes in on $100; BTC -1% at $89,100; ETH -2% at $2,925, SOL -2% at $127; XRP -2% to $1.90. ZRO (+15%), AXS (+10%) and DASH (+8%) led top movers. Ledger is preparing for a $4B IPO, enlisting Goldman Sachs, Jefferies and Barclays for support. Ripple CEO Brad Garlinghouse predicted crypto could hit new highs in 2026, pointing to regulatory momentum and institutional participation as key drivers. President Trump sued JPMorgan for $5 billion, alleging politically motivated “debanking”. BitGo briefly surged in its stock market debut before finishing its first day of trading just over its $18 IPO price. BlackRock CEO Larry Fink pushed the idea of a single blockchain for tokenization to avoid corruption and aid in scaling. Kansas introduced its own Bitcoin Strategic Reserve bill. PwC said institutional crypto adoption has crossed a point of no return, as regulatory frameworks move from draft rules toward active supervision. Treasury Secretary Scott Bessent reaffirmed the Trump administration’s push for U.S. crypto leadership and support for a strategic Bitcoin reserve.",
+    "published": "Fri, 23 Jan 2026 16:40:55 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:09.554175+00:00",
+    "url_hash": "64c04921",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 75,
+      "key": "64c04921"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "From Stellar to Canton: How Franklin Templeton Adopted Tokenization",
+    "link": "https://decrypt.co/videos/interviews/ZJJKjnAR/from-stellar-to-canton-how-franklin-templeton-adopted-tokenization",
+    "summary": "Roger Bayston, Head of Digital Assets at Franklin Templeton, unpacks how one of the world's largest asset managers embraced tokenization.",
+    "published": "Thu, 22 Jan 2026 18:29:30 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:09.606421+00:00",
+    "url_hash": "66b15ac6",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 76,
+      "key": "66b15ac6"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Crypto rebounds after Trump TACO’s on Tariffs! BitGo $2.1B IPO! Solana’s SKR token soars 250% FDV!",
+    "link": "https://decrypt.co/videos/interviews/MqZOhomP/crypto-rebounds-after-trump-tacos-on-tariffs-bitgo-21b-ipo-solanas-skr-token-soars-250-fdv",
+    "summary": "Crypto majors are green and rebounding after Trump pivoted on EU tariffs; BTC +2% at $89,900; ETH +2% at $2,995, SOL +2% at $130; XRP +3% to $1.94. CC (+15%), SKY (+11%) and SAND (+10%) led top movers. Crypto markets saw more than $1B in liquidations as Bitcoin rebounded sharply after President Trump signaled a retreat from proposed tariff measures. Vitalik Buterin proposed native DVT staking to strengthen Ethereum security and decentralization, signaling continued protocol-level experimentation. Bitgo announced its IPO at $18 per share, valuing it at ~$2B. The Senate Ag Committee confirmed that its version of the Clarity Act will move forward to markup next week despite lack of bipartisan support. Mortgage lender Newrez explored counting Bitcoin and Ethereum toward mortgage qualification, applying discounted valuations to account for crypto volatility. Hong Kong regulators moved to issue stablecoin licenses under a new framework that imposes strict compliance, reserve, and operational requirements. Russian courts ruled that cryptocurrencies qualify as property under law, setting a legal precedent for future criminal and civil cases. President Trump said he hopes to sign the crypto market structure bill soon, despite ongoing legislative roadblocks and disagreements over regulatory scope. Saga’s EVM blockchain halted operations following a $7M hack, with stolen funds bridged to Ethereum. Steak ’n Shake rolled out a Bitcoin bonus program for hourly employees, allowing workers to earn a portion of compensation in BTC.",
+    "published": "Thu, 22 Jan 2026 16:14:50 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:09.662657+00:00",
+    "url_hash": "4a06882c",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 77,
+      "key": "4a06882c"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Trump’s speech at Davos gives small boost to Crypto! Saylor buys $2.13B BTC! Blondish Interview!",
+    "link": "https://decrypt.co/videos/interviews/nWmEOl4c/trumps-speech-at-davos-gives-small-boost-to-crypto-saylor-buys-213b-btc-blondish-interview",
+    "summary": "Crypto majors are very red following a red Tuesday across markets; BTC -3% at $88,200; ETH -6% at $2,905, SOL -2% at $127; XRP -2% to $1.88. MYX (+11%) and ZRO (+10%) led top movers. Bitcoin and Solana both fell below key technical support levels as selling pressure accelerated. Over $1B in longs were liquidated during Bitcoin’s slide below $88k. Delaware Life added Bitcoin exposure to a fixed indexed annuity by linking performance to BlackRock’s spot BTC ETF, one of the first big moves to expand crypto access inside traditional insurance products. Trump Media announced plans to airdrop crypto tokens to shareholders in February, marking its first onchain incentive tied directly to equity ownership. Coinbase CEO Brian Armstrong traveled to Davos to push for a “win-win” U.S. crypto market structure bill amid renewed regulatory momentum. Portugal’s gambling regulator blocked access to Polymarket, citing unlicensed gambling concerns as prediction markets face mounting global scrutiny. The CFTC warned it is underprepared to take on a broader crypto oversight role, as the agency faces staffing shortages after a roughly 21.5% workforce reduction. Galaxy Digital announced plans for a $100M hedge fund targeting crypto and fintech. World Liberty Fi announced its first annual form at Mar-A-Lago on Feb 18.",
+    "published": "Wed, 21 Jan 2026 16:17:26 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:09.718677+00:00",
+    "url_hash": "85b18de6",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 78,
+      "key": "85b18de6"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Trump Tariffs 3: Return of the Bull Market! NYSE Tokenising, what that means for $Hype! Claude Meme Meta!",
+    "link": "https://decrypt.co/videos/interviews/O1HZN4PH/trump-tariffs-3-return-of-the-bull-market-nyse-tokenising-what-that-means-for-hype-claude-meme-meta",
+    "summary": "Crypto majors are red following Trump’s tariff turmoil; BTC -2% at $91,100; ETH -4% at $3,105, SOL -3% at $129; XRP -2% to $1.93. CC (+12%), MYX (+5%) and SYRUP (+4%) led top movers. The NYSE began preparations for 24/7 tokenized stock and ETF trading. Steak ’n Shake revealed roughly $10M in Bitcoin exposure alongside the creation of a corporate BTC strategic reserve. Vitalik Buterin called for more sophisticated DAO governance models to improve accountability, coordination, and long-term sustainability. Bermuda outlined plans for a fully onchain national economy, working with Coinbase and Circle on payments, identity, and tokenized financial infrastructure. In Corporate Treasuries / ETFs. The BTC ETFs saw $394M in net outflows on Friday breaking a 4-day inflow streak; ETH ETFs stayed green with $4.7M in inflows. In Memes / Onchain Movers. Meme majors were red along with majors; Doge -1%, Shiba -1%, PEPE -2%, TRUMP -1%, Bonk -1%, Pengu -4%, SPX -12%, WIF -1% and Fartcoin -8%. USOR (+70%), GSD (+50%), and Eliza Town (+800%) led onchain movers.",
+    "published": "Tue, 20 Jan 2026 18:12:06 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:09.771084+00:00",
+    "url_hash": "fa7a4172",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 79,
+      "key": "fa7a4172"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Crypto sells off amidst Trump Tariff Turmoil! $Trove falls 90% in awful TGE! Pump Fund announced!",
+    "link": "https://decrypt.co/videos/interviews/lokwS0bc/crypto-sells-off-amidst-trump-tariff-turmoil-trove-falls-90-in-awful-tge-pump-fund-announced",
+    "summary": "Crypto majors are red following Trump’s tariff turmoil; BTC -2% at $91,100; ETH -4% at $3,105, SOL -3% at $129; XRP -2% to $1.93. CC (+12%), MYX (+5%) and SYRUP (+4%) led top movers. The NYSE began preparations for 24/7 tokenized stock and ETF trading. Steak ’n Shake revealed roughly $10M in Bitcoin exposure alongside the creation of a corporate BTC strategic reserve. Vitalik Buterin called for more sophisticated DAO governance models to improve accountability, coordination, and long-term sustainability. Bermuda outlined plans for a fully onchain national economy, working with Coinbase and Circle on payments, identity, and tokenized financial infrastructure. In Corporate Treasuries / ETFs. The BTC ETFs saw $394M in net outflows on Friday breaking a 4-day inflow streak; ETH ETFs stayed green with $4.7M in inflows. In Memes / Onchain Movers. Meme majors were red along with majors; Doge -1%, Shiba -1%, PEPE -2%, TRUMP -1%, Bonk -1%, Pengu -4%, SPX -12%, WIF -1% and Fartcoin -8%. USOR (+70%), GSD (+50%), and Eliza Town (+800%) led onchain movers.",
+    "published": "Tue, 20 Jan 2026 16:07:15 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:09.823347+00:00",
+    "url_hash": "7f969bff",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 80,
+      "key": "7f969bff"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Massive Coinbase News! Bitcoin Rips to $96,750! Football.Fun TGE Interview with Founder!",
+    "link": "https://decrypt.co/videos/interviews/9g4stfJX/massive-coinbase-news-bitcoin-rips-to-96-750-footballfun-tge-interview-with-founder",
+    "summary": "Crypto majors are very green with Bitcoin making a new another 2-month high; BTC +2% at $96,7500; ETH +2% at $3,360, SOL even at $145; XRP -1% to $2.11. DCR (+30%), DASH (+10%), ICP (+10%) and ZEC (+7%) led top movers; XMR hit another new ATH at $800 before retracing to $725. Coinbase pulled support for the Senate’s crypto market structure bill ahead of a key vote, citing major concerns with the latest draft, leading to the Senate delaying the bill. Zcash avoided SEC action after the Zcash Foundation said the agency’s investigation has concluded. Ripple secured a Luxembourg license as its European expansion continued. Pakistan teamed with World Liberty Financial to explore stablecoin use cases for remittances and cross-border payments. The Human Rights Foundation awarded nearly $1.3M in Bitcoin grants to projects tied to human rights and freedom tech. Figure unveiled a new public equity network designed to enable on-chain issuance of stocks and related assets. FTX prepared another round of creditor payments and outlined timing details for the next distribution on March 31. Sui came back online after a nearly six-hour network stall, marking another reliability test for the chain.",
+    "published": "Thu, 15 Jan 2026 16:49:34 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:09.876137+00:00",
+    "url_hash": "67466df3",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 81,
+      "key": "67466df3"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Are we back? Crypto is Green! Solana Intern goes rogue! Pump up 13%! Monero hits another ATH!",
+    "link": "https://decrypt.co/videos/interviews/Iv1NIhI4/are-we-back-crypto-is-green-solana-intern-goes-rogue-pump-up-13-monero-hits-another-ath",
+    "summary": "BTC: 95k (+3%) | BTC.D: 59.2% (-0.1%). ETH: 3313 (+6%) | BNB: 936 (+3%) | SOL: 145 (+2%). Top Gainers: IP, ICP, PUMP, PEPE, ENA. BTC ETFs: +$754m | ETH ETFs: +$130m. Crypto rallies on largest ETF inflow in 3 months. Senate committee to vote on crypto bill on Jan 27. Stablecoin issues with bill still being fought over. Ethena Labs makes USDe free from gas fees. Bitdeer overtakes MARA on ‘managed hashrate’. Polygon Labs to buy Coinme, Sequence for $250m. BitPanda eyes Frankfurt IPO in 1H26. CZ invests in perp trading platform Genius Terminal. Coingecko eyes sales at $500m valuation. Russia to open crypto markets more for payments. Crypto wrench attacks continue in France. Pakistan to integrate WLFI’s USD1.",
+    "published": "Wed, 14 Jan 2026 16:38:32 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:09.928887+00:00",
+    "url_hash": "ad86af7e",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 82,
+      "key": "ad86af7e"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Pump & Memes HEATING up! XMR vs ZEC! How important are these rate cuts? - Under Exposed",
+    "link": "https://decrypt.co/videos/interviews/IuLdmgP6/pump-memes-heating-up-xmr-vs-zec-how-important-are-these-rate-cuts-under-exposed",
+    "summary": "Crypto majors are green; BTC +1.5% at $92,000; ETH +1% at $3,130, SOL +2% at $142; XRP +1% to $2.06. DASH (+60%), IP (+30%) and XMR (+13%) led top movers; XMR hit another new ATH at $680 (now $640). Gold and Silver hit new ATHs again in the wake of the Powell investigation. The US Senate released the draft Crypto Market Clarity Act, including limits on stablecoin rewards. Senator Warren pressed the SEC over inclusion of crypto in 401ks arguing they expose retirees to too much risk. Vitalik Buterin warned crypto needs better decentralized stablecoins, citing governance capture and inflation risks. World Liberty Financial launched a crypto lending platform built around its USD1 stablecoin, attracting ~$20M. BitGo filed for a U.S. IPO targeting a ~$2B valuation as custody assets surpassed $100B. Tennessee regulators ordered Polymarket, Kalshi, and Crypto.com to halt sports prediction markets and refund users, escalating a multi-state legal fight.",
+    "published": "Wed, 14 Jan 2026 16:01:53 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:09.980587+00:00",
+    "url_hash": "620309c1",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 83,
+      "key": "620309c1"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "PsyopAnime Meme up 30X! Are Memes back? Monero ATH! Interview W/ Joseph Chalom, CEO of Sharplink",
+    "link": "https://decrypt.co/videos/interviews/mefbKZgQ/psyopanime-meme-up-30x-are-memes-back-monero-ath-interview-w-joseph-chalom-ceo-of-sharplink",
+    "summary": "Crypto majors are green; BTC +1.5% at $92,000; ETH +1% at $3,130, SOL +2% at $142; XRP +1% to $2.06. DASH (+60%), IP (+30%) and XMR (+13%) led top movers; XMR hit another new ATH at $680 (now $640). Gold and Silver hit new ATHs again in the wake of the Powell investigation. The US Senate released the draft Crypto Market Clarity Act, including limits on stablecoin rewards. Senator Warren pressed the SEC over inclusion of crypto in 401ks arguing they expose retirees to too much risk. Vitalik Buterin warned crypto needs better decentralized stablecoins, citing governance capture and inflation risks. World Liberty Financial launched a crypto lending platform built around its USD1 stablecoin, attracting ~$20M. BitGo filed for a U.S. IPO targeting a ~$2B valuation as custody assets surpassed $100B. Tennessee regulators ordered Polymarket, Kalshi, and Crypto.com to halt sports prediction markets and refund users, escalating a multi-state legal fight.",
+    "published": "Tue, 13 Jan 2026 18:12:27 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:10.033129+00:00",
+    "url_hash": "190018b8",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 84,
+      "key": "190018b8"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "A16z raise $15B! Jerome Powell vs Trump! Crypto remains flat! Special Guest: Dudas!",
+    "link": "https://decrypt.co/videos/interviews/0y90noNs/a16z-raise-15b-jerome-powell-vs-trump-crypto-remains-flat-special-guest-dudas",
+    "summary": "Crypto majors are mostly flat headed into Monday open; btc even at $90,600; eth +1% at $3,110, sol +2% at $140; xrp -2% to $2.04. Ip (+20%) and xmr (+15%) led top movers; xmr hit a new ath at $590. Fed chair Jerome Powell released a video message claiming that the criminal charges he faces are due to his not cutting interest rates in line with Trump’s wishes. X (twitter) announced plans for “smart cashtags” to show crypto and stock prices live next to tickers. Vaneck projected bitcoin could reach $53m by 2050, outlining long-term adoption, trade settlement and store-of-value assumptions driving 29% annual growth. Andreessen Horowitz (a16z) raised $15b to fund American Dynanism, with ai and crypto at the forefront. Ripple received FCA approval to scale crypto payments in the uk. Bny mellon debuted tokenized deposits for institutional and digital-native clients. A new house bill would bar lawmakers and federal officials from using prediction markets. Tether froze $182m in usdt linked to Venezuela oil trades.",
+    "published": "Mon, 12 Jan 2026 17:15:46 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:10.085016+00:00",
+    "url_hash": "0df166c2",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 85,
+      "key": "0df166c2"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "ZEC Rebounds 11%! Trump says he won’t pardon Sam Bankman-Fried! Florida revisits it’s Strategic Bitcoin Reserve!",
+    "link": "https://decrypt.co/videos/interviews/72tPnqPX/zec-rebounds-11-trump-says-he-wont-pardon-sam-bankman-fried-florida-revisits-its-strategic-bitcoin-reserve",
+    "summary": "Crypto majors are mostly flat ahead of today’s supreme court opinion on the trump tariffs; btc +1% at $90,300; eth 13% at $3,090, sol +3% at $138; xrp +1% to $2.10. Polygon (+11%), zec (+11%) and syrup (+7%) led top movers. Jpmorgan said the recent bitcoin and ethereum sell-off may be bottoming, pointing to improving positioning and easing downside pressure after early-year weakness. Bank of america analysts upgraded coinbase to buy, citing improved regulatory clarity, growing institutional adoption, and stronger long-term earnings visibility. Morgan stanley is planning to launch a digital wallet later this year that could support tokenized assets, including private company equity. Florida lawmakers renewed their push for a state-level bitcoin reserve. Ethereum’s validator exit queue fully cleared, easing delays that had impacted liquid staking protocols and validator withdrawals. Polygon labs unveiled the open money stack, an initiative designed to streamline stablecoin payments. Polygon is reportedly close to acquiring coinme, a major bitcoin atm operator. Trump said that he won’t pardon ftx founder sam bankman-fried.",
+    "published": "Fri, 09 Jan 2026 17:17:12 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:10.139359+00:00",
+    "url_hash": "66cf13d9",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 86,
+      "key": "66cf13d9"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "The ZCash situation explained! Interview with ZEC bull Mert! BTC below $90K! ZEC falls 19%!",
+    "link": "https://decrypt.co/videos/interviews/wmsgKRFW/the-zcash-situation-explained-interview-with-zec-bull-mert-btc-below-90k-zec-falls-19",
+    "summary": "Crypto majors fell again yesterday as btc lost $90k; btc -2% at $89,900; eth -3% at $3,100, sol -3% at $134; xrp -7% to $2.08. Lit (+3%), wlfi (+3%) and xmr (+3%) led top movers. Zec fell 19% after the developer team resigned following a dispute with the board; the team has promised to form a new company and continue the mission. Jpmorgan announced plans to launch its jpm coin on the canton network. Barclays invested in ubyx, a u.S. Stablecoin settlement startup, backing infrastructure that would let regulated institutions move digital money across issuers and wallets. The senate banking committee faces mounting pressure ahead of a key vote on crypto market structure legislation next week. Wyoming introduced its first state-issued stablecoin, frontier stable token, now available to the public. World liberty financial’s subsidiary applied for a national trust bank charter, aiming to issue and custody its usd1 stablecoin under a federally regulated framework. Starknet suffered a multi-hour outage due to a block production bug; the network paused and rolled back before resuming.",
+    "published": "Thu, 08 Jan 2026 17:04:56 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:10.194774+00:00",
+    "url_hash": "ea8f5740",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 87,
+      "key": "ea8f5740"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "First 2026 Dip! BTC at 92K! Morgan Stanley file for BTC, ETH & SOL ETFs! Hyperliquid Airdrop Speculation!",
+    "link": "https://decrypt.co/videos/interviews/GVQVX2ND/first-2026-dip-btc-at-92k-morgan-stanley-file-for-btc-eth-sol-etfs-hyperliquid-airdrop-speculation",
+    "summary": "Crypto majors fall for first time in 2026; BTC at $92k. Morgan Stanley files for BTC, ETH and SOL ETFs. US Senate schedules key vote for crypto market structure bill for next week. Hyperliquid releases progress map, leads to speculation of next airdrop. Nike announced it has sold off RTFKT; Clone X jump 250%. Crypto majors fell yesterday for the first time in 2026; BTC 2% at $92,000; ETH -1% at $3,210, SOL -1% at $138; XRP. 5% to $2.24. The U.S. Senate Banking Committee scheduled a key vote on the crypto market-structure bill next week. Ethereum network usage hit record daily transactions (2M+). Telegram shared that it sold $450M of its TON over the course of last year.",
+    "published": "Wed, 07 Jan 2026 16:14:54 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:10.246599+00:00",
+    "url_hash": "ab082510",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 88,
+      "key": "ab082510"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Crypto starts 2026 STRONG! Venezuela Impacts on the market! Lighter TGE reactions!",
+    "link": "https://decrypt.co/videos/interviews/XjhRjGIk/crypto-starts-2026-strong-venezuela-impacts-on-the-market-lighter-tge-reactions",
+    "summary": "The global crypto market cap pushed another 2% to $3.22T as majors continue to grind up; BTC +1% at $93,780; ETH +2% at $3,240, SOL +3% at $139; XRP led up 12% to $2.37\nRENDER (+18%), SUI (+18%) and LIT (+15%) led top movers. Bank of America formally launched its crypto recommendations for wealth clients with up to 4% portfolio allocation. Morgan Stanley filed for a Solana Trust with the SEC. Goldman Sachs upgraded Coinbase to a ‘Buy’ rating today while simultaneously downgrading eToro. Japan’s finance minister endorsed deeper crypto integration, including lower taxes and exchange-level reforms. Vitalik Buterin claimed Ethereum has effectively solved the “Blockchain Trilemma” by balancing decentralization and scalability through its Layer-2 roadmap. Kraken is investigating reports that customer data is allegedly for sale on the dark web following a potential security exploit. Ledger users are on high alert as the hardware wallet provider faces a data breach involving its e-commerce partner, Global-E, exposing customer contact details.",
+    "published": "Tue, 06 Jan 2026 18:16:42 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:10.298612+00:00",
+    "url_hash": "65d6c907",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 89,
+      "key": "65d6c907"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Global Crypto MCap up to $3.22 Trillion! XRP up 12%! Japan Endorse Crypto! Fear & Greed back to Neutral!",
+    "link": "https://decrypt.co/videos/interviews/OS1PGiAq/global-crypto-mcap-up-to-322-trillion-xrp-up-12-japan-endorse-crypto-fear-greed-back-to-neutral",
+    "summary": "The global crypto market cap pushed another 2% to $3.22T as majors continue to grind up; BTC +1% at $93,780; ETH +2% at $3,240, SOL +3% at $139; XRP led up 12% to $2.37\nRENDER (+18%), SUI (+18%) and LIT (+15%) led top movers. Bank of America formally launched its crypto recommendations for wealth clients with up to 4% portfolio allocation. Morgan Stanley filed for a Solana Trust with the SEC. Goldman Sachs upgraded Coinbase to a ‘Buy’ rating today while simultaneously downgrading eToro. Japan’s finance minister endorsed deeper crypto integration, including lower taxes and exchange-level reforms. Vitalik Buterin claimed Ethereum has effectively solved the “Blockchain Trilemma” by balancing decentralization and scalability through its Layer-2 roadmap. Kraken is investigating reports that customer data is allegedly for sale on the dark web following a potential security exploit. Ledger users are on high alert as the hardware wallet provider faces a data breach involving its e-commerce partner, Global-E, exposing customer contact details.",
+    "published": "Tue, 06 Jan 2026 16:13:32 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:10.350383+00:00",
+    "url_hash": "9b7e95fd",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 90,
+      "key": "9b7e95fd"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Crypto is Green! Up 6-9%! Memes outperform! Pepe up 67%! Infinex Founder Interview!",
+    "link": "https://decrypt.co/videos/interviews/EmmJkWJn/crypto-is-green-up-6-9-memes-outperform-pepe-up-67-infinex-founder-interview",
+    "summary": "The global crypto market cap hit $3.16t (+1.5%) with majors trading higher; btc +2% at $93,000; eth +1% at $3,175, bnb +2.5% at $906, sol +1% at $135. Virtuals (+24%), render (_17%), btt (+11%) and fet (+11%) led top movers. The btc etfs saw $471m in net inflows on the first trading day of 2026, the highest single-day total since nov 11. Sec commissioner caroline crenshaw officially departed the agency on jan 2nd, leaving behind an all-republican commission. Big 4 firm pwc announced it will go deeper into crypto with a focus on stablecoins and payments.",
+    "published": "Mon, 05 Jan 2026 16:28:36 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:10.404670+00:00",
+    "url_hash": "781fc5f9",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 91,
+      "key": "781fc5f9"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Crypto Wallets Can ‘Directly Compete With Neobanks'",
+    "link": "https://decrypt.co/videos/interviews/WsvLVFlp/crypto-wallets-can-directly-compete-with-neobanks",
+    "summary": "Bitget Wallet CMO Jamie Elkaleh tells Decrypt how the platform is evolving from a crypto wallet to a everyday finance app that seamlessly integrates crypto with TradFi, building on its vision of \"Crypto for Everyone.\" - (Sponsored post by Bitget Wallet)",
+    "published": "Mon, 05 Jan 2026 13:44:47 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:10.458778+00:00",
+    "url_hash": "e1ddecbb",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 92,
+      "key": "e1ddecbb"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "2026 Crypto Predictions! Tom Lee still buying ETH! Rekt tease WorldStar collab!",
+    "link": "https://decrypt.co/videos/interviews/dBDZqp65/2026-crypto-predictions-tom-lee-still-buying-eth-rekt-tease-worldstar-collab",
+    "summary": "Btc: 87k (0%) | btc.D: 59.0% (0%). Eth: 2975 (1%) | bnb: 855 (+1%) | sol: 124 (0%). Tom Lee bought another $130M in ETH for Christmas, and still holds $1B in cash heading into the new year. REKT drinks and WorldStarHipHop tease collab. BlackRock’s BUIDL hits $100M million in dividends and passes $2 billion in assets. Metaplanet buys 4,279 bitcoin, lifts total holdings to 35,102 BTC. Unleash Protocol hit by $3.9 million exploit with funds routed through Tornado Cash. Onchain Perpetuals Top $1T Monthly Volume as Crypto Traders Chase Leverage. South Korea’s Crypto Regulation Delayed as Stablecoin Rules Face Deadlock. Abundant Mining CEO says Bitcoin price volatility hasn’t slowed mining demand.",
+    "published": "Tue, 30 Dec 2025 16:29:12 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:10.510901+00:00",
+    "url_hash": "b1bf7b0e",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 93,
+      "key": "b1bf7b0e"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "The White Whale up 10x in a week! Lighter TGE! Saylor buys $109M BTC!",
+    "link": "https://decrypt.co/videos/interviews/50vopyFa/the-white-whale-up-10x-in-a-week-lighter-tge-saylor-buys-109m-btc",
+    "summary": "Btc: 87k (-1%) | btc.D: 59.0% (0%). Eth: 2953 (-3%) | bnb: 853 (-1%) | sol: 124 (-3%). The White Whale goes almost 15x in a week, from $5m to $71m mcap. Lighter TGE rumours stirring. YouTuber Nick Shirley reveals mass fraud in Minnesota daycare system. Gold & Silver prices see huge dump",
+    "published": "Mon, 29 Dec 2025 16:10:19 +0000",
+    "author": "",
+    "timestamp": "2026-06-03T17:28:10.563195+00:00",
+    "url_hash": "0efc0569",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 94,
+      "key": "0efc0569"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Walrus Memory Enables AI Agents to ‘Actually Learn About Us’: Mysten Labs Co-Founder",
+    "link": "https://decrypt.co/369895/walrus-memory-enables-ai-agents-to-actually-learn-about-us-mysten-labs-co-founder",
+    "summary": "With its new portable memory layer, Walrus Memory lets AI agents carry context across apps, sessions and providers—putting users in control.",
+    "published": "Wed, 03 Jun 2026 17:31:02 +0000",
+    "author": "Decrypt Staff",
+    "timestamp": "2026-06-03T17:33:09.655120+00:00",
+    "url_hash": "2100437a",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 95,
+      "key": "2100437a"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "World Cup Crypto Scams Are Targeting Soccer Fans, Law Enforcement Warns",
+    "link": "https://decrypt.co/369919/world-cup-crypto-scams-targeting-soccer-fans-law-enforcement",
+    "summary": "Law enforcement agencies are warning soccer fans of fake ticket sites and crypto payment schemes around the World Cup.",
+    "published": "Wed, 03 Jun 2026 17:57:10 +0000",
+    "author": "Jason Nelson",
+    "timestamp": "2026-06-03T18:01:15.985738+00:00",
+    "url_hash": "3f3dda25",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 96,
+      "key": "3f3dda25"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "The 2036 Issue: Nobody Even Noticed",
+    "link": "https://bitcoinmagazine.com/print/the-2036-issue-nobody-even-noticed",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/2036-Issue-Article-Header-2400x1400-Marcus.png\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/print/the-2036-issue-nobody-even-noticed\" rel=\"nofollow\">The 2036 Issue: Nobody Even Noticed</a></p>\n<p>From The 2036 Issue: A possible roadmap for Bitcoin's adoption as a real means of payment, by David Marcus, CEO of Lightspark.</p>\n<p>This post <a href=\"https://bitcoinmagazine.com/print/the-2036-issue-nobody-even-noticed\" rel=\"nofollow\">The 2036 Issue: Nobody Even Noticed</a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/david-marcus\" rel=\"nofollow\">David Marcus</a>.</p>",
+    "published": "Wed, 03 Jun 2026 17:59:35 +0000",
+    "author": "David Marcus",
+    "timestamp": "2026-06-03T18:01:16.425581+00:00",
+    "url_hash": "c431e0d1",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 97,
+      "key": "c431e0d1"
+    }
+  },
+  {
+    "source": "cointelegraph",
+    "title": "Agentic payment activity tops 100M transactions on Base",
+    "link": "https://cointelegraph.com/news/agentic-payment-activity-surpasses-100m-transactions-on-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "summary": "<p style=\"float: right; margin: 0 0 10px 15px; width: 240px;\"><img alt=\"Agentic payment activity tops 100M transactions on Base\" class=\"type:primaryImage\" src=\"https://images.cointelegraph.com/images/528_aHR0cHM6Ly9zMy1pbWFnZXMuY3RtZWRpYS5pby9tZWRpYS9hcnRpY2xlLWNvdmVycy9oaS1ob3ctdG8tdXRpbGl6ZS1haS1hZ2VudHMtaW4tZGVjZW50cmFsaXplZC1maW5hbmNlLWRlZmktcGxhdGZvcm1zLmpwZw==.jpg\" /></p><p>New data suggests AI-driven payment rails are evolving beyond experimentation as users are making more higher-value transfers.\n</p>",
+    "published": "Wed, 03 Jun 2026 17:54:33 +0000",
+    "author": "Cointelegraph by Sam Bourgi",
+    "timestamp": "2026-06-03T18:11:16.014204+00:00",
+    "url_hash": "80c2e22e",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 98,
+      "key": "80c2e22e"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "Scott Bessent Backs Strategic Bitcoin Reserve, Urges Senate to Pass Clarity Act",
+    "link": "https://bitcoinmagazine.com/news/scott-bessent-strategic-bitcoin-reserve",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/Scott-Bessent-Backs-Strategic-Bitcoin-Reserve-Urges-Senate-to-Pass-Clarity-Act.jpg\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/news/scott-bessent-strategic-bitcoin-reserve\" rel=\"nofollow\">Scott Bessent Backs Strategic Bitcoin Reserve, Urges Senate to Pass Clarity Act</a></p>\n<p>Treasury Secretary Scott Bessent told the Senate Finance Committee that the Trump administration is moving forward with a Strategic Bitcoin Reserve and urged Congress to pass the BITCOIN Act and Clarity Act to solidify and expand the effort.</p>\n<p>This post <a href=\"https://bitcoinmagazine.com/news/scott-bessent-strategic-bitcoin-reserve\" rel=\"nofollow\">Scott Bessent Backs Strategic Bitcoin Reserve, Urges Senate to Pass Clarity Act</a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/micahzimmerman\" rel=\"nofollow\">Micah Zimmerman</a>.</p>",
+    "published": "Wed, 03 Jun 2026 18:10:09 +0000",
+    "author": "Micah Zimmerman",
+    "timestamp": "2026-06-03T18:11:16.515904+00:00",
+    "url_hash": "2d70b7e5",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 99,
+      "key": "2d70b7e5"
+    }
+  },
+  {
+    "source": "bitcoinmag",
+    "title": "Bitcoin ATMs: The Canary in the Coal Mine",
+    "link": "https://bitcoinmagazine.com/markets/bitcoin-atms-the-canary-in-the-coal-mine",
+    "summary": "<p><a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a><br />\n<img src=\"https://bitcoinmagazine.com/wp-content/uploads/2026/06/bitcoinATMban.jpeg\" style=\"display: block; margin: 1em auto;\" /><br />\n<a href=\"https://bitcoinmagazine.com/markets/bitcoin-atms-the-canary-in-the-coal-mine\" rel=\"nofollow\">Bitcoin ATMs: The Canary in the Coal Mine</a></p>\n<p>State regulators have begun quietly implementing regulations to ban or overburden Bitcoin ATM operators. </p>\n<p>This post <a href=\"https://bitcoinmagazine.com/markets/bitcoin-atms-the-canary-in-the-coal-mine\" rel=\"nofollow\">Bitcoin ATMs: The Canary in the Coal Mine</a> first appeared on <a href=\"https://bitcoinmagazine.com\" rel=\"nofollow\">Bitcoin Magazine</a> and is written by <a href=\"https://bitcoinmagazine.com/authors/michelle-weekley\" rel=\"nofollow\">Michelle Weekley</a>.</p>",
+    "published": "Wed, 03 Jun 2026 18:15:58 +0000",
+    "author": "Michelle Weekley",
+    "timestamp": "2026-06-03T18:16:16.406655+00:00",
+    "url_hash": "11817e64",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 100,
+      "key": "11817e64"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "As Oil Moves Higher, Bitcoin Sinks to Lowest Price Since March",
+    "link": "https://decrypt.co/369925/oil-moves-higher-bitcoin-sinks-lowest-price-since-march",
+    "summary": "Bitcoin fell to a more than two-month low alongside U.S. stocks after Middle East skirmishes pushed bond yields and oil prices higher.",
+    "published": "Wed, 03 Jun 2026 18:25:14 +0000",
+    "author": "André Beganski",
+    "timestamp": "2026-06-03T18:26:16.196462+00:00",
+    "url_hash": "939b6e6d",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 101,
+      "key": "939b6e6d"
+    }
+  },
+  {
+    "source": "decrypt",
+    "title": "Why Ethereum Could Tank Another 25% Before Finding a Bottom: Analysis",
+    "link": "https://decrypt.co/369926/ethereum-eth-price-25-percent-bottom-technical-analysis",
+    "summary": "ETH just crashed below $2,000 and is now trading near $1,841. Prediction markets place a 71% chance on a drop to $1,500—and the charts aren't pushing back.",
+    "published": "Wed, 03 Jun 2026 18:31:54 +0000",
+    "author": "Jose Antonio Lanz",
+    "timestamp": "2026-06-03T18:36:15.675042+00:00",
+    "url_hash": "b5430f04",
+    "_kafka": {
+      "topic": "crypto-rss",
+      "partition": 0,
+      "offset": 102,
+      "key": "b5430f04"
+    }
+  }
+]

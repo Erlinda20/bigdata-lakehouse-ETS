@@ -323,12 +323,9 @@ def save_dashboard_summary(payload: dict) -> None:
 # ----------------------------------------------------------------------
 # Main
 # ----------------------------------------------------------------------
-def main() -> int:
-    spark = build_spark()
-    spark.sparkContext.setLogLevel("WARN")
-    print(f"Spark {spark.version} siap.")
-
+def run_iteration(spark: SparkSession) -> None:
     staging_dir = Path(tempfile.mkdtemp(prefix="spark_hdfs_staging_"))
+    print(f"\n--- Iterasi Analisis: {datetime.now(timezone.utc).isoformat()} ---")
     print(f"Staging dir: {staging_dir}")
 
     try:
@@ -336,14 +333,13 @@ def main() -> int:
             df_api, df_rss = load_data(spark, staging_dir)
         except Exception as e:
             print(f"Gagal load HDFS: {e}", file=sys.stderr)
-            raise
+            return
 
         n_api, n_rss = df_api.count(), df_rss.count()
         print(f"Loaded: {n_api} event API, {n_rss} event RSS")
         if n_api == 0 and n_rss == 0:
-            print("Belum ada data — jalankan producer + consumer dulu.", file=sys.stderr)
-            spark.stop()
-            return 1
+            print("Belum ada data — menunggu iterasi berikutnya.", file=sys.stderr)
+            return
 
         print("\n=== Analisis 1: Statistik harga per koin ===")
         stats = analisis_1_stats_per_coin(df_api)
@@ -393,12 +389,30 @@ def main() -> int:
         }
         save_dashboard_summary(payload)
     finally:
-        spark.stop()
         # Bersihkan staging dir
         try:
             shutil.rmtree(staging_dir, ignore_errors=True)
         except Exception:
             pass
+
+
+def main() -> int:
+    import time
+    spark = build_spark()
+    spark.sparkContext.setLogLevel("WARN")
+    print(f"Spark {spark.version} siap.")
+    print("\n[INFO] Menjalankan Analysis dalam mode REAL-TIME (loop setiap 60 detik)...")
+    print("[INFO] Tekan Ctrl+C untuk berhenti.\n")
+
+    try:
+        while True:
+            run_iteration(spark)
+            print("\nIterasi selesai. Menunggu 60 detik sebelum analisis berikutnya...")
+            time.sleep(60)
+    except KeyboardInterrupt:
+        print("\n[INFO] Dihentikan oleh user (Ctrl+C).")
+    finally:
+        spark.stop()
 
     print("\nDone.")
     return 0
@@ -406,3 +420,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

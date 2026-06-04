@@ -6,4 +6,4 @@ flask==3.0.3
 pandas==2.2.2
 pyspark==3.5.1
 numpy==1.26.4
-delta-spark==2.2.0
+delta-spark==3.1.0

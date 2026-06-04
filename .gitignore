@@ -1,0 +1,25 @@
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data Lakehouse Data & Temporary Staging
+lakehouse_data/
+spark_hdfs_staging*/
+/tmp/
+
+# Data Files (Live/Logs/Buffer)
+dashboard/data/live_api.json
+dashboard/data/live_rss.json
+dashboard/data/spark_results.json
+kafka/buffer/rss_seen.json
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
