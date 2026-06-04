@@ -567,7 +567,7 @@ Yang harus ditunjukkan ke dosen:
 
 ---
 
-### 👤 Orang 2 — Ahmad Wildan Fawwaz (5027241001)
+### 👤 Orang 2 —  Ahmad Yazid Arifuddin (5027241040)
 **Durasi: 3 menit | Komponen: Silver Layer (25 poin) + Gold Reproduksi ETS (20 poin)**
 
 #### Yang Ditunjukkan:
@@ -619,7 +619,7 @@ Untuk `gold/crypto_hourly_volatility`:
 
 ---
 
-### 👤 Orang 3 — Ahmad Yazid Arifuddin (5027241040)
+### 👤 Orang 3 — Ahmad Wildan Fawwaz (5027241001)
 **Durasi: 3 menit | Komponen: Gold Enhanced Analysis (20 poin) + Time Travel (10 poin)**
 
 #### Yang Ditunjukkan:
